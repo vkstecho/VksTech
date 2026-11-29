@@ -2,77 +2,77 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://vkstech.com/</loc>
+    <loc>https://www.vkstech.com/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="en-IN" href="https://vkstech.com/"/>
-    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://vkstech.com/?lang=hi"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vkstech.com/"/>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.vkstech.com/"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.vkstech.com/?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.vkstech.com/"/>
   </url>
   <url>
-    <loc>https://vkstech.com/calculators</loc>
+    <loc>https://www.vkstech.com/calculators</loc>
     <lastmod>2026-11-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://vkstech.com/calculators/film-roll-weight</loc>
+    <loc>https://www.vkstech.com/calculators/film-roll-weight</loc>
     <lastmod>2026-11-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://vkstech.com/calculators/gsm-to-micron</loc>
+    <loc>https://www.vkstech.com/calculators/gsm-to-micron</loc>
     <lastmod>2026-11-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://vkstech.com/calculators/met-capacity</loc>
+    <loc>https://www.vkstech.com/calculators/met-capacity</loc>
     <lastmod>2026-11-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://vkstech.com/calculators/min-manpower</loc>
+    <loc>https://www.vkstech.com/calculators/min-manpower</loc>
     <lastmod>2026-11-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://vkstech.com/calculators/roll-length</loc>
+    <loc>https://www.vkstech.com/calculators/roll-length</loc>
     <lastmod>2026-11-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://vkstech.com/apps</loc>
+    <loc>https://www.vkstech.com/apps</loc>
     <lastmod>2026-11-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://vkstech.com/blog</loc>
+    <loc>https://www.vkstech.com/blog</loc>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://vkstech.com/downloads</loc>
+    <loc>https://www.vkstech.com/downloads</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://vkstech.com/youtube</loc>
+    <loc>https://www.vkstech.com/youtube</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://vkstech.com/people</loc>
+    <loc>https://www.vkstech.com/people</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://vkstech.com/blog/man-power-team-management-app</loc>
+    <loc>https://www.vkstech.com/blog/man-power-team-management-app</loc>
     <lastmod>2026-09-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -94,80 +94,80 @@
   </url>
 
   <url>
-    <loc>https://vkstech.com/blog/how-to-use-film-roll-weight-calculator</loc>
+    <loc>https://www.vkstech.com/blog/how-to-use-film-roll-weight-calculator</loc>
     <lastmod>2026-11-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://vkstech.com/blog/how-to-use-gsm-micron-calculator</loc>
+    <loc>https://www.vkstech.com/blog/how-to-use-gsm-micron-calculator</loc>
     <lastmod>2026-11-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://vkstech.com/blog/how-to-use-met-capacity-calculator</loc>
+    <loc>https://www.vkstech.com/blog/how-to-use-met-capacity-calculator</loc>
     <lastmod>2026-11-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://vkstech.com/blog/how-to-use-min-manpower-calculator</loc>
+    <loc>https://www.vkstech.com/blog/how-to-use-min-manpower-calculator</loc>
     <lastmod>2026-11-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://vkstech.com/blog/how-to-use-roll-length-calculator</loc>
+    <loc>https://www.vkstech.com/blog/how-to-use-roll-length-calculator</loc>
     <lastmod>2026-11-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://vkstech.com/offer</loc>
+    <loc>https://www.vkstech.com/offer</loc>
     <lastmod>2026-11-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://vkstech.com/consulting</loc>
+    <loc>https://www.vkstech.com/consulting</loc>
     <lastmod>2026-11-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.98</priority>
   </url>
 
   <url>
-    <loc>https://vkstech.com/calculators/roll-od</loc>
+    <loc>https://www.vkstech.com/calculators/roll-od</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://vkstech.com/calculators/yield</loc>
+    <loc>https://www.vkstech.com/calculators/yield</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://vkstech.com/calculators/machine-utilisation</loc>
+    <loc>https://www.vkstech.com/calculators/machine-utilisation</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://vkstech.com/calculators/cost-sqm</loc>
+    <loc>https://www.vkstech.com/calculators/cost-sqm</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://vkstech.com/calculators/met-conversion-cost</loc>
+    <loc>https://www.vkstech.com/calculators/met-conversion-cost</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://vkstech.com/calculators/converting-capacity</loc>
+    <loc>https://www.vkstech.com/calculators/converting-capacity</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://vkstech.com/business-information</loc>
+    <loc>https://www.vkstech.com/business-information</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
