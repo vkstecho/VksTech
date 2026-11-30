@@ -3,6 +3,37 @@
  * Does not load homepage app.js (avoids #navbar null errors).
  */
 const CALC_EN = {
+  cost_sqm_4: "Use the <a href=\"/calculators/gsm-to-micron\" style=\"color:var(--orange);font-weight:700\">GSM ↔ Micron</a> tool if you only know micron and polymer.",
+  cost_sqm_3: "1 kg of 20 GSM film covers 50 sqm → ₹/sqm = rate ÷ 50",
+  cost_sqm_2: "1 kg of 10 GSM film covers 100 sqm → ₹/sqm = rate ÷ 100",
+  cost_sqm_1: "Customers and estimators often think in area. Same ₹/kg looks very different at 12 GSM vs 40 GSM.",
+  cost_sqm_0: "Cost per <span>Square Meter</span>",
+  machine_utilisation_4: "Low utilisation with high yield usually means planning or material gaps. High utilisation with low yield means process/quality issues.",
+  machine_utilisation_3: "This is not full OEE — OEE also multiplies availability × performance × quality",
+  machine_utilisation_2: "Running time = time the machine was producing (exclude setup, breakdown, no-plan, quality holds if you want pure run util)",
+  machine_utilisation_1: "Available time = shift length minus planned breaks (or full shift if you include breaks in downtime)",
+  machine_utilisation_0: "Machine <span>Utilisation %</span>",
+  roll_od_4: "Assumes tight wind with negligible air gap. Soft-wound or loosely wound rolls will be slightly larger.",
+  roll_od_3: "Estimate diameter before winding starts",
+  roll_od_2: "Plan rack / pallet space for finished rolls",
+  roll_od_1: "Check if a jumbo will fit the machine max OD",
+  roll_od_0: "Roll <span>Outer Diameter</span>",
+  example_pet: "Try the PET example",
+  film_roll_weight_5: "Example: 10,000 m × 1500 mm × 12 μm PET → about 248.4 kg.",
+  film_roll_weight_4: "<strong>Density</strong> is material-specific (PET denser than BOPP).",
+  film_roll_weight_3: "<strong>Thickness</strong> is entered in micron (μm) → divide by 1,000,000 to get metres.",
+  film_roll_weight_2: "<strong>Width</strong> is entered in mm → divide by 1000 to get metres.",
+  film_roll_weight_1: "Volume of film = length × width × thickness. Convert units so everything is in metres, then multiply by density (kg/m³) to get mass in kg.",
+  film_roll_weight_0: "Film Roll <span>Weight</span> Calculator",
+  positive:"Enter a value above zero in each highlighted field.",
+  run_invalid:"Running time can be zero. Available hours must be above zero.",
+  run_over:"Running time exceeds available shift time. Check the hours.",
+  idle_hours:"Idle time (h)",
+  coverage:"Area covered by 1 kg",
+  core_od:"Core outside diameter (mm)",
+  core_tip:"Measure across the outside of the empty core. For a 76 mm bore and 10 mm wall, enter 96 mm.",
+  net_weight:"Estimated film weight in kg. Excludes core and wrapping.",
+
   nav_home:"Home",
   nav_calc:"Calculators",
   nav_apps:"Apps",
@@ -13,7 +44,7 @@ const CALC_EN = {
   enter_vals2:"Enter values",
   fill_all:"Fill all fields",
   enter_a:"Enter a value",
-  lead_film_roll_weight:"Calculate exact roll weight (kg) for PET, BOPP, CPP, LDPE or paper from length, width and thickness. Free — no login.",
+  lead_film_roll_weight:"Estimate film weight (kg) for PET, BOPP, CPP, LDPE or paper from length, width and thickness. Free — no login.",
   lead_roll_length:"Find how many metres are in a film roll when you know the weight, width and thickness.",
   lead_roll_od:"Estimate finished roll OD for storage racks, forklift handling and machine max-OD limits. Uses the standard film-winding area formula.",
   lead_gsm_to_micron:"Convert thickness (micron) to grammage (GSM) and back for PET, BOPP, CPP and LDPE. Free online tool.",
@@ -84,6 +115,37 @@ const CALC_EN = {
   fill_io:"Fill input & output"
 };
 const CALC_HI = {
+  cost_sqm_4: "सिर्फ़ मोटाई और मटेरियल पता है? पहले <a href=\"/calculators/gsm-to-micron\">GSM ↔ Micron</a> से GSM निकालें।",
+  cost_sqm_3: "20 GSM की 1 kg फ़िल्म = 50 m²। प्रति m² लागत = ₹/kg ÷ 50।",
+  cost_sqm_2: "10 GSM की 1 kg फ़िल्म = 100 m²। प्रति m² लागत = ₹/kg ÷ 100।",
+  cost_sqm_1: "₹/kg समान होने पर भी 12 GSM और 40 GSM की फ़िल्म की प्रति वर्ग मीटर लागत अलग होती है।",
+  cost_sqm_0: "फ़िल्म की लागत <span>प्रति वर्ग मीटर</span>",
+  machine_utilisation_4: "मशीन कम चली लेकिन यील्ड अच्छी रही? प्लान और मटेरियल उपलब्धता जाँचें। मशीन खूब चली पर यील्ड कम रही? खराब माल और वेस्ट देखें।",
+  machine_utilisation_3: "OEE निकालने के लिए उपलब्धता, गति और गुणवत्ता तीनों चाहिए।",
+  machine_utilisation_2: "चलने के घंटों में वही समय जोड़ें जब मशीन उत्पादन कर रही थी।",
+  machine_utilisation_1: "उपलब्ध घंटे तय करते समय हर शिफ्ट में तय ब्रेक के लिए एक ही नियम अपनाएँ।",
+  machine_utilisation_0: "शिफ्ट में मशीन <span>कितना समय चली?</span>",
+  roll_od_4: "यह अनुमान कसी हुई वाइंडिंग के लिए है। ढीली वाइंडिंग में असली व्यास ज़्यादा हो सकता है।",
+  roll_od_3: "वाइंडिंग से पहले तैयार रोल का व्यास जानें।",
+  roll_od_2: "रैक या पैलेट पर जगह का अनुमान लगाएँ।",
+  roll_od_1: "मशीन की अधिकतम OD सीमा से रोल का आकार मिलाएँ।",
+  roll_od_0: "रोल का <span>बाहरी व्यास (OD)</span> निकालें",
+  example_pet: "PET का उदाहरण भरें",
+  film_roll_weight_5: "उदाहरण: 10,000 m लंबी, 1,500 mm चौड़ी और 12 μm मोटी PET फ़िल्म का वजन लगभग 248.4 kg है।",
+  film_roll_weight_4: "हर मटेरियल का घनत्व अलग है। PET का घनत्व BOPP से ज़्यादा है।",
+  film_roll_weight_3: "मोटाई माइक्रोन (μm) में भरें। मीटर में बदलने के लिए 10,00,000 से भाग दें।",
+  film_roll_weight_2: "चौड़ाई mm में भरें। मीटर में बदलने के लिए 1,000 से भाग दें।",
+  film_roll_weight_1: "लंबाई × चौड़ाई × मोटाई से फ़िल्म का आयतन मिलता है। तीनों को मीटर में बदलकर घनत्व (kg/m³) से गुणा करें।",
+  film_roll_weight_0: "फ़िल्म रोल का <span>वजन</span> निकालें",
+  positive:"चिह्नित खानों में शून्य से बड़ी संख्या भरें।",
+  run_invalid:"मशीन बंद रही तो 0 भरें। उपलब्ध समय शून्य से ज़्यादा होना चाहिए।",
+  run_over:"मशीन चलने का समय उपलब्ध शिफ्ट समय से ज़्यादा है। घंटे जाँचें।",
+  idle_hours:"मशीन बंद रहने का समय (घंटे)",
+  coverage:"1 किलो फ़िल्म का क्षेत्रफल",
+  core_od:"कोर का बाहरी व्यास (OD, mm)",
+  core_tip:"खाली कोर का बाहरी व्यास भरें। अंदर का व्यास 76 mm और दीवार 10 mm है तो 96 mm भरें।",
+  net_weight:"सिर्फ़ फ़िल्म का अनुमानित वजन (kg)। कोर और रैपर का वजन अलग है।",
+
   nav_home:"होम",
   nav_calc:"Calculators",
   nav_apps:"Apps",
@@ -94,7 +156,7 @@ const CALC_HI = {
   enter_vals2:"Values भरें",
   fill_all:"सभी fields भरें",
   enter_a:"Value दर्ज करें",
-  lead_film_roll_weight:"PET, BOPP, CPP, LDPE या paper के लिए length, width और thickness से exact roll weight (kg) निकालें। मुफ़्त — login नहीं।",
+  lead_film_roll_weight:"PET, BOPP, CPP, LDPE या paper के लिए length, width और thickness से फ़िल्म का अनुमानित वजन (kg) निकालें। मुफ़्त — login नहीं।",
   lead_roll_length:"जब weight, width और thickness पता हो तो film roll में कितने metres हैं — निकालें।",
   lead_roll_od:"Storage racks, forklift handling और machine max-OD limits के लिए finished roll OD का अनुमान। Standard film-winding formula।",
   lead_gsm_to_micron:"PET, BOPP, CPP और LDPE के लिए thickness (micron) को GSM में और वापस convert करें। मुफ़्त online tool।",
@@ -173,6 +235,10 @@ let calcLang = (function(){
   try { return localStorage.getItem('vkstech_lang') || 'en'; } catch(e) { return 'en'; }
 })();
 
+function calcText(key) {
+  return (document.documentElement.lang === 'hi' ? CALC_HI : CALC_EN)[key];
+}
+
 function setLang(lang) {
   calcLang = lang;
   try { localStorage.setItem('vkstech_lang', lang); } catch(e) {}
@@ -183,8 +249,9 @@ function setLang(lang) {
     if (t[k]) el.innerHTML = t[k];
   });
   document.querySelectorAll('.lpill').forEach(function(p){
-    p.classList.toggle('active', p.textContent.trim() === (lang === 'hi' ? 'हिं' : 'EN'));
+    p.classList.toggle('active', p.dataset.lang ? p.dataset.lang === lang : p.textContent.trim() === (lang === 'hi' ? 'हिं' : 'EN'));
   });
+  document.dispatchEvent(new Event('calculatorlanguagechange'));
 }
 
 document.addEventListener('DOMContentLoaded', function(){

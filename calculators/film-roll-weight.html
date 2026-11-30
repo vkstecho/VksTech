@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Film Roll Weight Calculator | PET, BOPP, CPP, LDPE — Free Online | VKS Tech</title>
-<meta name="description" content="Free film roll weight calculator for flexible packaging. Enter length, width and thickness to get exact kg for PET, BOPP, CPP, LDPE or paper. Formula: W = L × W/1000 × μm/10⁶ × ρ."/>
+<meta name="description" content="Free film roll weight calculator for flexible packaging. Enter length, width and thickness to estimate film weight in kg for PET, BOPP, CPP, LDPE or paper. Formula: W = L × W/1000 × μm/10⁶ × ρ."/>
 <meta name="keywords" content="film roll weight calculator, PET roll weight, BOPP roll weight calculator, flexible packaging calculator, micron weight calculator India"/>
 <meta name="robots" content="index, follow"/>
 <meta name="theme-color" content="#1a2744"/>
@@ -129,21 +129,21 @@ input.missing{border-color:#e11;background:#fff5f5}
     <a href="/downloads">Downloads</a>
   </nav>
   <div class="lang-pills" role="group" aria-label="Language" style="margin-left:auto;display:flex;gap:4px;align-items:center">
-    <button type="button" class="lpill active" onclick="setLang('en')" style="border:1px solid #e2e8f0;background:#fff;border-radius:999px;padding:4px 10px;font-size:.75rem;font-weight:700;cursor:pointer">EN</button>
-    <button type="button" class="lpill" onclick="setLang('hi')" style="border:1px solid #e2e8f0;background:#fff;border-radius:999px;padding:4px 10px;font-size:.75rem;font-weight:700;cursor:pointer">हिं</button>
+    <button type="button" class="lpill active" data-lang="en" onclick="setLang('en')" style="border:1px solid #e2e8f0;background:#fff;border-radius:999px;padding:4px 10px;font-size:.75rem;font-weight:700;cursor:pointer">English</button>
+    <button type="button" class="lpill" data-lang="hi" onclick="setLang('hi')" style="border:1px solid #e2e8f0;background:#fff;border-radius:999px;padding:4px 10px;font-size:.75rem;font-weight:700;cursor:pointer">हिन्दी</button>
   </div>
 </div>
 
 <div class="wrap">
   <div class="crumb"><a href="/" data-i="nav_home">Home</a> · <a href="/calculators" data-i="nav_calc">Calculators</a> · Film Roll Weight</div>
-  <h1>Film Roll <span>Weight</span> Calculator</h1>
-  <p class="lead" data-i="lead_film_roll_weight">Calculate exact roll weight (kg) for PET, BOPP, CPP, LDPE or paper from length, width and thickness. Free — no login.</p>
+  <h1 data-i="film_roll_weight_0">Film Roll <span>Weight</span> Calculator</h1>
+  <p class="lead" data-i="lead_film_roll_weight">Estimate film weight (kg) for PET, BOPP, CPP, LDPE or paper from length, width and thickness. Free — no login.</p>
 
   <div class="card">
     <div class="formula">W (kg) = Length (m) × Width (mm)/1000 × Thickness (μm)/1,000,000 × Density (kg/m³)</div>
     <div class="row c1">
       <div>
-        <label data-i="lab_film_type">Film Type</label>
+        <label for="cw-type" data-i="lab_film_type">Film Type</label>
         <select id="cw-type" onchange="calcWeight()">
           <option value="1380">PET — 1380 kg/m³</option>
           <option value="910">BOPP — 910 kg/m³</option>
@@ -154,25 +154,27 @@ input.missing{border-color:#e11;background:#fff5f5}
       </div>
     </div>
     <div class="row c3">
-      <div><label data-i="lab_length_m">Length (m)</label><input type="number" id="cw-len" placeholder="10000" oninput="calcWeight()"></div>
-      <div><label data-i="lab_width_mm">Width (mm)</label><input type="number" id="cw-wid" placeholder="1500" oninput="calcWeight()"></div>
-      <div><label data-i="lab_thickness_micron">Thickness (Micron)</label><input type="number" id="cw-mic" placeholder="12" oninput="calcWeight()"></div>
+      <div><label for="cw-len" data-i="lab_length_m">Length (m)</label><input type="number" id="cw-len" placeholder="10000" oninput="calcWeight()"></div>
+      <div><label for="cw-wid" data-i="lab_width_mm">Width (mm)</label><input type="number" id="cw-wid" placeholder="1500" oninput="calcWeight()"></div>
+      <div><label for="cw-mic" data-i="lab_thickness_micron">Thickness (Micron)</label><input type="number" id="cw-mic" placeholder="12" oninput="calcWeight()"></div>
     </div>
-    <div class="result waiting" id="cw-box">
+    <button type="button" class="lpill" data-i="example_pet" onclick="loadPetExample()">Try the PET example</button>
+    <div aria-live="polite" class="result waiting" id="cw-box">
       <div><div class="val" id="cw-res">—</div><div class="sub" id="cw-sub" data-i="enter_vals">Enter values above</div></div>
-      <div class="unit">Kg</div>
+      <div class="unit">kg</div>
     </div>
   </div>
 
+  <p data-i="net_weight">Estimated film weight in kg. Excludes core and wrapping.</p>
   <div class="explain">
     <h2 data-i="h2_how_the_formula_works">How the formula works</h2>
-    <p>Volume of film = length × width × thickness. Convert units so everything is in metres, then multiply by density (kg/m³) to get mass in kg.</p>
+    <p data-i="film_roll_weight_1">Volume of film = length × width × thickness. Convert units so everything is in metres, then multiply by density (kg/m³) to get mass in kg.</p>
     <ul>
-      <li><strong>Width</strong> is entered in mm → divide by 1000 to get metres.</li>
-      <li><strong>Thickness</strong> is entered in micron (μm) → divide by 1,000,000 to get metres.</li>
-      <li><strong>Density</strong> is material-specific (PET denser than BOPP).</li>
+      <li data-i="film_roll_weight_2"><strong>Width</strong> is entered in mm → divide by 1000 to get metres.</li>
+      <li data-i="film_roll_weight_3"><strong>Thickness</strong> is entered in micron (μm) → divide by 1,000,000 to get metres.</li>
+      <li data-i="film_roll_weight_4"><strong>Density</strong> is material-specific (PET denser than BOPP).</li>
     </ul>
-    <p>Example: 10,000 m × 1500 mm × 12 μm PET → about 248.4 kg.</p>
+    <p data-i="film_roll_weight_5">Example: 10,000 m × 1500 mm × 12 μm PET → about 248.4 kg.</p>
   </div>
 
   
@@ -202,20 +204,28 @@ function _calcCheck(ids,resId,subId){
   ids.forEach(function(id){
     var el=document.getElementById(id);
     var v=parseFloat(el&&el.value);
-    if(!v||isNaN(v)){if(el)el.classList.add('missing');ok=false;}
+    if(!Number.isFinite(v)||v<=0){if(el)el.classList.add('missing');ok=false;}
     else if(el)el.classList.remove('missing');
   });
   var box=document.getElementById('cw-box');
   if(!ok){
     document.getElementById(resId).textContent='—';
-    document.getElementById(subId).textContent='Fill all fields';
+    document.getElementById(subId).textContent=calcText('positive');
     if(box)box.classList.add('waiting');
     return false;
   }
   if(box)box.classList.remove('waiting');
   return true;
 }
+function loadPetExample() {
+  document.getElementById('cw-type').value = '1380';
+  document.getElementById('cw-len').value = '10000';
+  document.getElementById('cw-wid').value = '1500';
+  document.getElementById('cw-mic').value = '12';
+  calcWeight();
+}
 function calcWeight(){
+  document.body.dataset.calculated = "true";
   if(!_calcCheck(['cw-len','cw-wid','cw-mic'],'cw-res','cw-sub'))return;
   var d=parseFloat(document.getElementById('cw-type').value);
   var l=parseFloat(document.getElementById('cw-len').value);
@@ -226,6 +236,9 @@ function calcWeight(){
   document.getElementById('cw-sub').textContent=l+' m × '+w+' mm × '+m+' μm';
 }
 document.getElementById('y').textContent=new Date().getFullYear();
+document.addEventListener('calculatorlanguagechange', function() {
+  if (document.body.dataset.calculated) calcWeight();
+});
 </script>
 <script src="../js/calc-i18n.js" defer></script>
 </body>

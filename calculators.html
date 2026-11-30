@@ -148,6 +148,7 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(-
   .calc-cta{align-self:flex-start}
 }
 </style>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <div class="topbar">
@@ -161,7 +162,7 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(-
     <a href="/calculators" class="active" data-i="nav_calc">Calculators</a>
     <a href="/downloads" data-i="nav_downloads">Free Downloads</a>
     <a href="/blog" data-i="nav_blog">Blog</a>
-    <a href="/#request-app" data-i="nav_req_short">Request</a>
+    <a href="/consulting?service=tools#audit" data-i="nav_req_short">Request</a>
   </nav>
   <div class="lang-pills" role="group" aria-label="Language" style="margin-left:12px;display:flex;gap:4px">
     <span class="lang-pills" style="display:inline-flex;gap:4px;padding:3px;border-radius:999px;background:#f1f5f9;border:1px solid #e2e8f0">
@@ -189,7 +190,7 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(-
       <div class="calc-body">
         <h2>Film Roll Weight</h2>
         <div class="formula">W = L × W/1000 × μm/10⁶ × ρ</div>
-        <p data-i="cd_frw">Calculate exact roll weight for PET, BOPP, CPP, LDPE or paper from length, width and thickness.</p>
+        <p data-i="cd_frw">Estimate film weight for PET, BOPP, CPP, LDPE or paper from length, width and thickness.</p>
       </div>
       <span class="calc-cta" data-i="ch_open">Open →</span>
     </a>
@@ -208,7 +209,7 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(-
       <span class="calc-emoji">🎯</span>
       <div class="calc-body">
         <h2>Roll OD (Outer Diameter)</h2>
-        <div class="formula">OD = √((4×L×μm)/π + (Core ID + 2×Wall)²)</div>
+        <div class="formula">OD = √((4×L×μm)/π + Core OD²)</div>
         <p data-i="cd_od">Estimate outer diameter for storage, handling and machine loading decisions.</p>
       </div>
       <span class="calc-cta" data-i="ch_open">Open →</span>
@@ -279,7 +280,7 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(-
       <div class="calc-body">
         <h2>Converting Plant Capacity</h2>
         <div class="formula">All machines → MT/day · plant bottleneck</div>
-        <p data-i="cd_conv">Model multiple machines, speeds and efficiencies to find true plant capacity and bottleneck.</p>
+        <p data-i="cd_conv">Estimate daily output for one converting line or several identical lines.</p>
       </div>
       <span class="calc-cta" data-i="ch_open">Open →</span>
     </a>
