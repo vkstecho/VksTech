@@ -1,0 +1,49 @@
+<meta name="category" content="flexible-packaging">
+<meta name="subcategory" content="operations">
+<meta name="blog-number" content="119">
+
+<div class="article-body">
+<div style="margin:24px 0;">
+<img src="cover.png" alt="QA sample wait tracked as named production loss" style="width:100%;height:auto;border-radius:12px;display:block;"/>
+</div>
+<div class="en-content">
+<h2>🧪 QA Sample Wait as a Named Loss</h2>
+<p style="color:#6b7280;font-size:0.95em;margin:8px 0 20px 0;font-style:italic;">📖 8-min read &nbsp;|&nbsp; Plant Operations &nbsp;|&nbsp; Practical, numbers-first</p>
+<p>Short-stop logs (Blog 105) often swallow time under “other” or “quality.” When the line is up but waiting for a sample result or release, that is a <strong>named loss</strong> — with an owner.</p>
+<div style="background:#faf9f6;border-left:4px solid #e85d26;padding:16px 20px;margin:24px 0;border-radius:8px;">
+<strong>💡 Simple test:</strong> Last week, how many minutes did the constraint machine wait on QA sample or first-piece release? If the answer is “unknown,” it is not managed.
+</div>
+<h3>Separate the Waits</h3>
+<img src="wait-types.png" alt="Types of QA related waits" style="width:100%;height:auto;border-radius:10px;margin:28px 0;display:block;"/>
+<ul>
+<li><strong>Sample travel</strong> — line to lab</li>
+<li><strong>Lab cycle</strong> — test time itself</li>
+<li><strong>Decision wait</strong> — result ready, no one releases</li>
+<li><strong>Rework loop</strong> — fail → adjust → sample again</li>
+</ul>
+<p>Each has a different fix. Bundling them as “QA delay” hides the lever.</p>
+<h3>Two-Week Visibility</h3>
+<img src="checklist.png" alt="QA wait visibility checklist" style="width:100%;height:auto;border-radius:10px;margin:28px 0;display:block;"/>
+<ol>
+<li>Add stop reason: <strong>QA-WAIT</strong> (or your code) on the constraint machine only.</li>
+<li>Note which sub-type when possible.</li>
+<li>Daily meeting: total QA-WAIT minutes — not only defect ppm.</li>
+<li>One action: faster path, parallel prep, or clearer release authority (Blog 103 first-good ownership).</li>
+</ol>
+<h3>Key Takeaway</h3>
+<div style="background:#faf9f6;border-left:4px solid #e85d26;padding:16px 20px;margin:24px 0;border-radius:8px;">
+If the machine is ready and the product is waiting on a sample or signature, log it. Named minutes get owners. “Quality delay” without a number gets shrugs.
+</div>
+</div>
+<div class="hindi-section" lang="hi"><div class="hi-content">
+<h2>🧪 QA सैंपल प्रतीक्षा को नामित हानि बनाएँ</h2>
+<p style="color:#6b7280;font-size:0.95em;margin:8px 0 20px 0;font-style:italic;">📖 9-min read &nbsp;|&nbsp; प्लांट ऑपरेशन्स</p>
+<p>लाइन चलने लायक हो और सैंपल/रिलीज़ का इंतज़ार हो — यह नामित हानि है।</p>
+<img src="wait-types-hi.png" alt="प्रतीक्षा प्रकार" style="width:100%;height:auto;border-radius:10px;margin:28px 0;display:block;"/>
+<img src="checklist-hi.png" alt="चेकलिस्ट" style="width:100%;height:auto;border-radius:10px;margin:28px 0;display:block;"/>
+<h3>मुख्य निष्कर्ष</h3>
+<div style="background:#faf9f6;border-left:4px solid #e85d26;padding:16px 20px;margin:24px 0;border-radius:8px;">
+सैंपल या हस्ताक्षर की प्रतीक्षा लॉग करें। नामित मिनटों का मालिक होता है।
+</div>
+</div></div>
+</div>
