@@ -2,7 +2,7 @@
  * Auto-publish sequential blogs from GitHub folders.
  *
  * Triggered by Vercel Cron (or any external cron) once per day.
- * Protected by AUTO_PUBLISH_SECRET env var (query ?secret= or header x-auto-publish-secret).
+ * Manual requests use AUTO_PUBLISH_SECRET; Vercel cron uses CRON_SECRET as a bearer token.
  *
  * Flow:
  *  1. Load config from auto_publish_config (id=1)
@@ -19,8 +19,7 @@
  */
 
 const SUPABASE_URL = process.env.SUPABASE_URL || 'https://hozqkfvusazdneockkxf.supabase.co';
-const SUPABASE_SERVICE_KEY = process.env.SUPABASE_SERVICE_KEY || process.env.SUPABASE_ANON_KEY ||
-  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhvenFrZnZ1c2F6ZG5lb2Nra3hmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU5MjM3ODIsImV4cCI6MjA5MTQ5OTc4Mn0.OFFqme0Ov8BBieN75xDIv5-UeBrddFl-GUr_-8aL1yY';
+const SUPABASE_SERVICE_KEY = process.env.SUPABASE_SERVICE_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
 const GH_OWNER = 'vkstecho';
 const GH_REPO = 'VksTech';
 const GH_BRANCH = 'main';
@@ -85,6 +84,7 @@ function parseHtmlMeta(html) {
   const catM = html.match(/<meta\s+name=["']category["']\s+content=["']([^"']+)["']/i);
   if (catM) {
     out.category = catM[1].trim().toLowerCase();
+    if (out.category === 'flexible-packaging') out.category = 'packaging';
     const known = ['packaging', 'excel', 'career', 'tech', 'manufacturing'];
     if (!known.includes(out.category)) {
       out.warnings.push('Unknown category "' + out.category + '"');
@@ -172,22 +172,8 @@ async function loadConfig() {
 
 async function saveConfig(patch) {
   const body = { ...patch, updated_at: new Date().toISOString() };
-  // Upsert single row
-  try {
-    await sbFetch('auto_publish_config?id=eq.1', {
-      method: 'PATCH',
-      body,
-      prefer: 'return=representation'
-    });
-  } catch (e) {
-    // If no row, insert
-    await sbFetch('auto_publish_config', {
-      method: 'POST',
-      body: { id: 1, ...body },
-      prefer: 'return=representation',
-      headers: { Prefer: 'resolution=merge-duplicates,return=representation' }
-    });
-  }
+  const rows = await sbFetch('auto_publish_config?id=eq.1', { method: 'PATCH', body });
+  if (!rows || rows.length !== 1) throw new Error('Cannot update publishing settings. Check config row id=1.');
 }
 
 async function fetchGithubTree() {
@@ -203,6 +189,7 @@ async function fetchGithubTree() {
     throw new Error('GitHub tree failed: ' + r.status + ' ' + t.slice(0, 200));
   }
   const data = await r.json();
+  if (data.truncated) throw new Error('GitHub returned an incomplete tree; queue paused.');
   const byFolder = {};
   (data.tree || []).forEach(entry => {
     if (entry.type !== 'blob') return;
@@ -210,6 +197,7 @@ async function fetchGithubTree() {
     if (lastSlash < 0) return; // root files ignore
     const folder = entry.path.substring(0, lastSlash);
     const name = entry.path.substring(lastSlash + 1);
+    if (!/^Blogs\/\d+[-_][^/]+$/i.test(folder) || !folder.startsWith('Blogs/')) return;
     if (!byFolder[folder]) byFolder[folder] = [];
     byFolder[folder].push({ name, size: entry.size || 0, path: entry.path });
   });
@@ -238,46 +226,20 @@ async function getPublishedFolders() {
   const rows = await sbFetch('blogs?select=github_path&github_path=not.is.null');
   const set = new Set();
   (rows || []).forEach(row => {
-    if (row.github_path) set.add(row.github_path.split('::')[0]);
+    if (row.github_path) set.add(row.github_path.split('::')[0].replace(/\/[^/]+\.html?$/i, '').replace(/^(?:Blogs\/)?/, 'Blogs/'));
   });
   return set;
 }
 
 function findNextFolder(allFolders, published, startFolder, lastPublished) {
   const sorted = [...allFolders].sort(compareFolders);
-  // Decide the cursor: prefer last_published if set, else start_folder
-  let cursor = lastPublished || null;
-  let startFromBeginning = false;
-
-  if (!cursor && startFolder) {
-    // First run: start AT startFolder (include it if unpublished)
-    const idx = sorted.findIndex(f => f === startFolder || f.endsWith('/' + startFolder) || f.split('/').pop() === startFolder.split('/').pop());
-    if (idx >= 0) {
-      // Walk from startFolder inclusive
-      for (let i = idx; i < sorted.length; i++) {
-        if (!published.has(sorted[i])) return sorted[i];
-      }
-      return null;
-    }
-    // start folder not found — fall through to first unpublished overall
-    startFromBeginning = true;
-  }
-
-  if (cursor) {
-    const idx = sorted.findIndex(f => f === cursor);
-    if (idx >= 0) {
-      for (let i = idx + 1; i < sorted.length; i++) {
-        if (!published.has(sorted[i])) return sorted[i];
-      }
-      return null; // queue exhausted
-    }
-  }
-
-  // Fallback: first unpublished in sorted order
-  for (const f of sorted) {
-    if (!published.has(f)) return f;
-  }
-  return null;
+  const normalize = path => String(path || '').replace(/^(?:Blogs\/)?/, 'Blogs/');
+  const start = startFolder ? normalize(startFolder) : null;
+  if (start && !sorted.includes(start)) throw new Error('Saved starting folder is unavailable. Select a numbered Blogs folder with HTML and save again.');
+  const last = lastPublished ? normalize(lastPublished) : null;
+  const startIndex = start ? sorted.indexOf(start) : 0;
+  const afterLast = last ? sorted.indexOf(last) + 1 : 0;
+  return sorted.slice(Math.max(startIndex, afterLast)).find(folder => !published.has(folder)) || null;
 }
 
 async function publishFolder(folder, files) {
@@ -334,29 +296,19 @@ module.exports = async function handler(req, res) {
   }
 
   try {
-    const secret = process.env.AUTO_PUBLISH_SECRET || '';
-    const provided =
-      (req.query && req.query.secret) ||
-      (req.headers && (req.headers['x-auto-publish-secret'] || req.headers['x-cron-secret'])) ||
-      '';
-    // Vercel Cron automatically sends this header on scheduled invocations
-    const isVercelCron = !!(req.headers && req.headers['x-vercel-cron']);
-
-    const force = req.query && (req.query.force === '1' || req.query.force === 'true');
-    const dryRun = req.query && (req.query.dry === '1' || req.query.dry === 'true');
-    // Allow status / dry-run without secret (read-only). Writes need cron header or matching secret.
-    const isStatusOnly = req.query && (req.query.status === '1' || req.query.status === 'true');
-    const readOnly = isStatusOnly || dryRun;
-    if (!readOnly) {
-      const authorized = isVercelCron || (secret && provided === secret);
-      if (!authorized) {
-        if (!secret && !isVercelCron) {
-          return json(res, 500, { ok: false, error: 'AUTO_PUBLISH_SECRET not configured on server (and not a Vercel Cron call)' });
-        }
-        return json(res, 401, { ok: false, error: 'Unauthorized — bad or missing secret' });
-      }
+    const query = req.query || {};
+    const headers = req.headers || {};
+    const dryRun = query.dry === '1' || query.dry === 'true';
+    const isStatusOnly = query.status === '1' || query.status === 'true';
+    const manual = !!process.env.AUTO_PUBLISH_SECRET && headers['x-auto-publish-secret'] === process.env.AUTO_PUBLISH_SECRET;
+    const scheduled = !!process.env.CRON_SECRET && headers.authorization === 'Bearer ' + process.env.CRON_SECRET;
+    const force = dryRun || (manual && (query.force === '1' || query.force === 'true'));
+    if (!dryRun && !isStatusOnly && !manual && !scheduled) {
+      return json(res, 401, { ok: false, error: 'Check the manual publishing secret or the Vercel CRON_SECRET setting.' });
     }
-
+    if (!SUPABASE_SERVICE_KEY) {
+      return json(res, 503, { ok: false, error: 'Set the server-side SUPABASE_SERVICE_KEY for this project in Vercel Production and redeploy.' });
+    }
     const config = await loadConfig();
     if (!config) {
       return json(res, 400, {
@@ -419,7 +371,7 @@ module.exports = async function handler(req, res) {
     });
 
     if (blogFolders.length === 0) {
-      await saveConfig({ last_run_at: new Date().toISOString(), last_result: 'No blog folders found on GitHub' });
+      if (!dryRun) await saveConfig({ last_run_at: new Date().toISOString(), last_result: 'No blog folders found on GitHub' });
       return json(res, 200, { ok: false, error: 'No blog folders found on GitHub' });
     }
 
@@ -428,7 +380,7 @@ module.exports = async function handler(req, res) {
 
     if (!next) {
       const msg = 'Queue exhausted — no unpublished folders left after the current pointer.';
-      await saveConfig({ last_run_at: new Date().toISOString(), last_result: msg });
+      if (!dryRun) await saveConfig({ last_run_at: new Date().toISOString(), last_result: msg });
       return json(res, 200, { ok: true, done: true, message: msg });
     }
 
@@ -484,7 +436,7 @@ module.exports = async function handler(req, res) {
       slug: result.slug,
       title: result.title,
       github_path: result.github_path,
-      url: 'https://vkstech.com/blog/' + result.slug
+      url: 'https://www.vkstech.com/blog/' + result.slug
     });
   } catch (err) {
     console.error('auto-publish error', err);

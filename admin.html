@@ -70,7 +70,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(-
 <button class="tab" onclick="switchTab('write',this)">✍️ Write Manually</button>
 <button class="tab" onclick="switchTab('posts',this)">📋 All Posts</button>
 <button class="tab" onclick="switchTab('qa',this)">❓ Q&amp;A <span id="qaBadge" style="display:none;background:var(--red);color:#fff;padding:1px 7px;border-radius:50px;font-size:.68rem;margin-left:4px;vertical-align:middle"></span></button>
-<button class="tab" onclick="switchTab('req',this)">✦ What I Offer</button>
+<button class="tab" onclick="switchTab('req',this)">Enquiries / पूछताछ</button>
 <button class="tab" onclick="switchTab('subs',this)">📧 Subscribers <span id="subsBadge" style="display:none;background:var(--teal);color:#fff;padding:1px 7px;border-radius:50px;font-size:.68rem;margin-left:4px;vertical-align:middle"></span></button>
 <button class="tab" onclick="switchTab('yt',this)">📺 YouTube</button>
 <button class="tab" onclick="switchTab('visitors',this)">👁️ Visitors</button>
@@ -168,7 +168,7 @@ create policy "auth read/write auto_publish" on auto_publish_config
       <select id="apStartFolder" style="width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:.92rem;font-family:inherit;background:#fff">
         <option value="">⏳ Load folders…</option>
       </select>
-      <div style="font-size:.72rem;color:#999;margin-top:5px">First run publishes this folder (if still unpublished), then continues in numeric order (93 → 94 → … → 100 → 101).</div>
+      <div style="font-size:.72rem;color:#999;margin-top:5px">Changing the starting folder resets the queue position. Existing article folders are skipped. The queue follows numeric order (93 → 94 → … → 100 → 101).</div>
     </div>
     <div class="field" style="display:flex;gap:12px;flex-wrap:wrap">
       <div style="flex:1;min-width:120px">
@@ -210,7 +210,7 @@ create policy "auth read/write auto_publish" on auto_publish_config
       <button class="btn btn-ghost" style="color:var(--navy);border:1.5px solid var(--border)" onclick="apRunNow(true)">👁 Dry-run (preview next)</button>
     </div>
     <div style="font-size:.72rem;color:#999;margin-top:10px;line-height:1.5">
-      “Publish next now” uses your saved secret (see below) and ignores the time window. Dry-run does not write anything.
+      “Publish next now” uses the secret entered below and ignores the time window. Dry-run does not write anything.
     </div>
   </div>
 </div>
@@ -224,13 +224,13 @@ create policy "auth read/write auto_publish" on auto_publish_config
   <strong>Cron + secret setup (once)</strong>
   <ol style="margin:8px 0 0 18px">
     <li>In Vercel → Project → Settings → Environment Variables, add <code>AUTO_PUBLISH_SECRET</code> = a long random string (e.g. from a password manager).</li>
-    <li>Also set the same value in the box below (stored only in your browser for the “Publish next now” button).</li>
-    <li><code>vercel.json</code> already schedules <code>/api/auto-publish</code> daily at <strong>03:30 UTC (09:00 IST)</strong>. Vercel Cron sends a trusted header so no secret is needed for the scheduled run.</li>
-    <li>Optional: external cron (cron-job.org) can hit <code>https://vkstech.com/api/auto-publish?secret=YOUR_SECRET</code> if you leave Vercel Cron.</li>
+    <li>Also set the same value in the box below (used for the manual publish button in this tab).</li>
+    <li><code>vercel.json</code> already schedules <code>/api/auto-publish</code> daily at <strong>03:30 UTC (09:00 IST)</strong>. Set <code>CRON_SECRET</code> in Vercel Production for the scheduled request.</li>
+    <li>Set <code>SUPABASE_SERVICE_KEY</code> in Vercel Production to the server-side service-role key for the website database. Redeploy after updating environment variables.</li>
   </ol>
   <div class="field" style="margin-top:12px;margin-bottom:0">
-    <label>Local secret (for manual “Publish next now” only — not stored on server)</label>
-    <input type="password" id="apSecret" placeholder="Same value as AUTO_PUBLISH_SECRET env" style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-family:inherit" onchange="try{localStorage.setItem('ap_secret',this.value)}catch(e){}">
+    <label>Manual publish secret (current tab only)</label>
+    <input type="password" id="apSecret" placeholder="Same value as AUTO_PUBLISH_SECRET env" style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-family:inherit">
   </div>
 </div>
 </div>
@@ -292,7 +292,7 @@ create policy "auth read/write auto_publish" on auto_publish_config
 </div>
 
 <div id="tab-req" class="panel" style="display:none">
-<h3>✦ What I Offer</h3>
+<h3>Website enquiries / वेबसाइट से आई पूछताछ</h3>
 <div id="reqList"><div class="empty"><div>⏳</div><p>Loading...</p></div></div></div>
 
 <!-- SUBSCRIBERS TAB — newsletter signup list -->
@@ -2312,8 +2312,7 @@ function apCompareFolders(a, b){
 
 async function apOnTabOpen(){
   try {
-    const s = localStorage.getItem('ap_secret');
-    if (s) document.getElementById('apSecret').value = s;
+    localStorage.removeItem('ap_secret');
   } catch(e){}
   await apLoadFoldersIntoSelect();
   await apLoadConfig();
@@ -2323,9 +2322,8 @@ async function apLoadFoldersIntoSelect(){
   const select = document.getElementById('apStartFolder');
   select.innerHTML = '<option value="">⏳ Scanning GitHub…</option>';
   try {
-    if (!_ghTreeCache) await loadGithubFolders();
-    /* Re-use tree cache built by loadGithubFolders */
-    const tree = _ghTreeCache;
+    const tree = await loadGithubTree();
+    if (tree.truncated) throw new Error('GitHub returned an incomplete folder list.');
     if (!tree || !tree.byFolder) {
       select.innerHTML = '<option value="">Could not load folders</option>';
       return;
@@ -2333,12 +2331,12 @@ async function apLoadFoldersIntoSelect(){
     const { data: publishedRows } = await sb.from('blogs').select('github_path').not('github_path','is',null);
     const published = new Set();
     (publishedRows || []).forEach(row => {
-      if (row.github_path) published.add(row.github_path.split('::')[0]);
+      if (row.github_path) published.add(row.github_path.split('::')[0].replace(/\/[^/]+\.html?$/i, '').replace(/^(?:Blogs\/)?/, 'Blogs/'));
     });
     const blogFolders = [];
     Object.keys(tree.byFolder).forEach(folder => {
       const files = tree.byFolder[folder];
-      if (files.some(f => /\.html?$/i.test(f.name))) blogFolders.push(folder);
+      if (/^Blogs\/\d+[-_][^/]+$/.test(folder) && files.some(f => /\.html?$/i.test(f.name))) blogFolders.push(folder);
     });
     blogFolders.sort(apCompareFolders);
     const opts = ['<option value="">— Select starting folder —</option>'];
@@ -2360,9 +2358,8 @@ async function apLoadConfig(){
   try {
     const { data, error } = await sb.from('auto_publish_config').select('*').eq('id', 1).maybeSingle();
     if (error) {
-      /* Table missing */
-      banner.style.display = 'block';
-      box.innerHTML = '<div style="color:var(--red)">Table not found — run the SQL above first.</div>';
+      banner.style.display = (error.code === 'PGRST205' || error.code === '42P01') ? 'block' : 'none';
+      box.textContent = 'Cannot read publishing settings: ' + error.message;
       return;
     }
     banner.style.display = 'none';
@@ -2372,6 +2369,7 @@ async function apLoadConfig(){
       return;
     }
     document.getElementById('apEnabled').checked = !!data.enabled;
+    document.getElementById('apStartFolder').dataset.saved = data.start_folder || '';
     if (data.start_folder) {
       const sel = document.getElementById('apStartFolder');
       /* Ensure option exists */
@@ -2426,6 +2424,7 @@ async function apSaveConfig(){
     publish_minute_ist,
     updated_at: new Date().toISOString()
   };
+  if ((start_folder || '') !== document.getElementById('apStartFolder').dataset.saved) row.last_published_folder = null;
   const { error } = await sb.from('auto_publish_config').upsert(row, { onConflict: 'id' });
   if (error) {
     toast('Save failed: ' + error.message + ' — did you run the SQL setup?', true);
@@ -2442,11 +2441,12 @@ async function apRunNow(dry){
     toast('Enter AUTO_PUBLISH_SECRET for manual publish', true);
     return;
   }
-  const q = dry ? '?dry=1&force=1' : ('?force=1&secret=' + encodeURIComponent(secret));
+  const q = dry ? '?dry=1&force=1' : '?force=1';
   const queueEl = document.getElementById('apQueue');
   if (dry) queueEl.innerHTML = '⏳ Checking next folder…';
   try {
     const r = await fetch('/api/auto-publish' + q, {
+      method: dry ? 'GET' : 'POST',
       headers: (!dry && secret) ? { 'x-auto-publish-secret': secret } : {}
     });
     const data = await r.json();
