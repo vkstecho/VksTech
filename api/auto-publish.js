@@ -242,6 +242,20 @@ function findNextFolder(allFolders, published, startFolder, lastPublished) {
   return sorted.slice(Math.max(startIndex, afterLast)).find(folder => !published.has(folder)) || null;
 }
 
+
+/** Bust jsDelivr cache for a newly published blog folder (new files can lag for minutes/hours). */
+async function purgeJsDelivrFolder(folder) {
+  const clean = String(folder || '').replace(/^\/+/, '').replace(/\/+$/, '');
+  if (!clean) return { ok: false, skipped: true };
+  const url = `https://purge.jsdelivr.net/gh/${GH_OWNER}/${GH_REPO}@${GH_BRANCH}/${clean}/`;
+  try {
+    const r = await fetch(url, { method: 'GET', cache: 'no-store' });
+    return { ok: r.ok, status: r.status, url };
+  } catch (e) {
+    return { ok: false, error: String(e && e.message || e), url };
+  }
+}
+
 async function publishFolder(folder, files) {
   const htmlFile = pickBestHtml(files);
   if (!htmlFile) throw new Error('No HTML file in folder ' + folder);
@@ -274,7 +288,9 @@ async function publishFolder(folder, files) {
       body: row,
       prefer: 'return=representation'
     });
-    return { row: (inserted && inserted[0]) || row, slug, title: meta.title, github_path };
+    // New GitHub files are often stale on jsDelivr until purged — do it immediately.
+    const purge = await purgeJsDelivrFolder(folder);
+    return { row: (inserted && inserted[0]) || row, slug, title: meta.title, github_path, purge };
   } catch (e) {
     if (String(e.message).toLowerCase().includes('duplicate') || String(e.message).toLowerCase().includes('unique')) {
       const err = new Error('Slug already exists: ' + slug);

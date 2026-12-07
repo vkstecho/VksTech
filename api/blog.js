@@ -53,9 +53,13 @@ async function fetchGithubContent(githubPath) {
   if (!githubPath) return '';
   const [folder, file] = githubPath.split('::');
   if (!folder || !file) return '';
-  const rawUrl = `https://cdn.jsdelivr.net/gh/${GH_OWNER}/${GH_REPO}@${GH_BRANCH}/${folder}/${file}?cb=${Date.now()}`;
+  /* Prefer raw.githubusercontent for HTML: fresher right after publish (jsDelivr can lag).
+     Fall back to jsDelivr if raw fails. Images still rewritten to CDN below when useful. */
+  const ghRawHtml = `https://raw.githubusercontent.com/${GH_OWNER}/${GH_REPO}/${GH_BRANCH}/${folder}/${file}?cb=${Date.now()}`;
+  const jsdHtml = `https://cdn.jsdelivr.net/gh/${GH_OWNER}/${GH_REPO}@${GH_BRANCH}/${folder}/${file}?cb=${Date.now()}`;
   try {
-    const r = await fetch(rawUrl, { cache: 'no-store' });
+    let r = await fetch(ghRawHtml, { cache: 'no-store' });
+    if (!r.ok) r = await fetch(jsdHtml, { cache: 'no-store' });
     if (!r.ok) return '';
     const html = await r.text();
     let body = extractBodyContent(html);

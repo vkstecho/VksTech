@@ -560,8 +560,13 @@ function cleanBlogContent(html, baseUrl){
 async function fetchGithubBlog(github_path){
   var parts = (github_path || '').split('::');
   var folder = parts[0], file = parts[1] || 'index.html';
+  /* raw.githubusercontent first (fresh after publish); jsDelivr fallback */
   var url = ghRaw(folder, file);
-  var r = await fetch(url);
+  var r = await fetch(url, { cache: 'no-store' });
+  if(!r.ok){
+    var jsd = 'https://cdn.jsdelivr.net/gh/'+GH_OWNER+'/'+GH_REPO+'@'+GH_BRANCH+'/'+folder+'/'+file;
+    r = await fetch(jsd, { cache: 'no-store' });
+  }
   if(!r.ok) throw new Error('GitHub fetch failed: HTTP '+r.status);
   var html = await r.text();
   return { html: html, baseUrl: ghFolderBase(folder) };
