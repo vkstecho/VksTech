@@ -1,0 +1,86 @@
+<meta name="category" content="manufacturing">
+<meta name="subcategory" content="operations">
+<meta name="blog-number" content="129">
+
+<div class="article-body">
+
+
+<div class="en-content" lang="en">
+<picture style="display:block;margin:24px 0;">
+<source type="image/webp" srcset="cover.webp"/>
+<img src="cover.png" alt="Calculate rupee cost of short stops per shift" width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" style="display:block;width:100%;height:auto;border-radius:12px;"/>
+</picture>
+
+<h2>💰 Short Stops: Calculate Lost Contribution per Shift on One Line</h2>
+<p style="color:#6b7280;font-size:0.95em;margin:8px 0 20px 0;font-style:italic;">📖 5-min read &nbsp;|&nbsp; Manufacturing · Numbers &nbsp;|&nbsp; From “thoda ruk gaya” to rupees</p>
+
+<p>Everyone feels short stops. Few plants put a <strong>rupee number</strong> on them. Without that number, the problem stays “normal.” With it, prioritisation becomes obvious.</p>
+
+<p>This follows the discipline of seeing short stops in a week (<a href="/blog/short-stops-eating-your-shift" style="color:#e85d26;font-weight:600;text-decoration:underline;">Blog 105</a>) — and turns the log into money.</p>
+
+<div style="background:#faf9f6;border-left:4px solid #e85d26;padding:16px 20px;margin:24px 0;border-radius:8px;">
+<strong>💡 Simple test:</strong> If your constraint line stops 40 minutes per shift in sub-10-minute events, do you know the ₹ impact — or only the minutes?
+</div>
+
+<h3>A Simple ₹ Model (One Constraint Line)</h3>
+<img src="formula.png" alt="Rupee cost formula for short stops" width="1400" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:10px;margin:28px 0;display:block;"/>
+<p><strong>Lost good output (approx.)</strong></p>
+<ul>
+<li>Minutes lost to short stops (from your tally)</li>
+<li>× typical good metres (or kg, or pouches) per minute at standard speed</li>
+<li>× contribution ₹ per metre (or per kg) — price minus variable cost, or your internal rate</li>
+</ul>
+<p>Add, if you want a fuller picture: extra start-up waste after each stop, and overtime used to recover the plan.</p>
+
+<h3>Example (Illustrative Only)</h3>
+<ul>
+<li>Short-stop minutes / shift: 40</li>
+<li>Good output rate: 150 m/min</li>
+<li>Contribution: ₹0.80 / m</li>
+<li>→ 40 × 150 × 0.80 = <strong>₹4,800 per shift</strong> on that line</li>
+<li>× 25 shifts with the same loss = <strong>₹1.2 lakh in lost contribution</strong> — before restart scrap or overtime</li>
+</ul>
+<p>Use your numbers. The method matters more than this example.</p>
+
+<img src="checklist.png" alt="How to build short-stop rupee log" width="1400" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:10px;margin:28px 0;display:block;"/>
+
+<h3>How to Collect Minutes Without Drama</h3>
+<ol>
+<li>One constraint line only for two weeks.</li>
+<li>Tally sub-10-minute stops by reason code (web, sensor, waiting, kitchen, QA wait — see also <a href="/blog/qa-sample-wait-named-loss" style="color:#e85d26;font-weight:600;text-decoration:underline;">Blog 119</a>, <a href="/blog/ink-adhesive-kitchen-readiness" style="color:#e85d26;font-weight:600;text-decoration:underline;">Blog 117</a>).</li>
+<li>Do not hide them inside “normal running.”</li>
+<li>Put ₹ next to the top two codes in the daily meeting (<a href="/blog/15-minute-daily-production-meeting" style="color:#e85d26;font-weight:600;text-decoration:underline;">Blog 94</a>).</li>
+</ol>
+
+<h3>Key Takeaway</h3>
+<div style="background:#faf9f6;border-left:4px solid #e85d26;padding:16px 20px;margin:24px 0;border-radius:8px;">
+Minutes convince operators. Rupees convince management. Same short-stop log — add rate × contribution — and the “small stops” stop looking small.
+</div>
+</div>
+
+<div class="hindi-section" lang="hi"><div class="hi-content">
+<picture style="display:block;margin:24px 0;">
+<source type="image/webp" srcset="cover-hi.webp"/>
+<img src="cover-hi.png" alt="एक लाइन पर शॉर्ट स्टॉप्स की प्रति शिफ्ट लागत" width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" style="display:block;width:100%;height:auto;border-radius:12px;"/>
+</picture>
+
+<h2>💰 शॉर्ट स्टॉप्स की असली कीमत — प्रति शिफ्ट लागत कैसे गिनें</h2>
+<p style="color:#6b7280;font-size:0.95em;margin:8px 0 20px 0;font-style:italic;">📖 5 मिनट का पाठ &nbsp;|&nbsp; मैन्युफैक्चरिंग · नंबर्स</p>
+
+<p>शॉर्ट स्टॉप सब महसूस करते हैं। कम प्लांट उन पर <strong>रुपया</strong> लगाते हैं। बिना ₹ के समस्या “नॉर्मल” रहती है।</p>
+
+<img src="formula-hi.png" alt="शॉर्ट स्टॉप्स से छूटा योगदान निकालने का फ़ॉर्मूला" width="1400" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:10px;margin:28px 0;display:block;"/>
+<img src="checklist-hi.png" alt="शॉर्ट स्टॉप्स का लॉग बनाने के चार कदम" width="1400" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:10px;margin:28px 0;display:block;"/>
+
+<h3>प्रति शिफ्ट कितना योगदान छूटा?</h3>
+<p><strong>रुके हुए मिनट × प्रति मिनट अच्छा आउटपुट × प्रति यूनिट योगदान</strong>। योगदान निकालने के लिए बिक्री मूल्य से प्रति यूनिट परिवर्ती लागत घटाएँ।</p>
+<p>उदाहरण: 40 मिनट × 150 मीटर प्रति मिनट × ₹0.80 प्रति मीटर = <strong>₹4,800 प्रति शिफ्ट</strong>। इसी नुकसान वाली 25 शिफ्ट में यह ₹1.2 लाख होगा। इसमें रीस्टार्ट स्क्रैप या ओवरटाइम नहीं जोड़े गए हैं।</p>
+<h3>लॉग कैसे शुरू करें?</h3>
+<p>दो हफ़्ते एक ही बॉटलनेक लाइन चुनें। 10 मिनट से छोटे स्टॉप कारण के हिसाब से अलग लिखें। उन्हें सामान्य रनिंग में न जोड़ें और रोज़ की मीटिंग में दो सबसे बड़े कारणों की ₹ लागत देखें।</p>
+
+<h3>मुख्य निष्कर्ष</h3>
+<div style="background:#faf9f6;border-left:4px solid #e85d26;padding:16px 20px;margin:24px 0;border-radius:8px;">
+मिनट ऑपरेटर को समझाते हैं। रुपये प्रबंधन को। एक ही लॉग में दर × कंट्रीब्यूशन जोड़ें — छोटे स्टॉप छोटे नहीं लगेंगे।
+</div>
+</div></div>
+</div>
