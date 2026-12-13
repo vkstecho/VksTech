@@ -8,31 +8,7 @@
     }
   ],
 
-  "functions": {
-    "api/discovery.js": { "includeFiles": "lib/blog-template.txt" }
-  },
-  "headers": [
-    {
-      "source": "/lib/:path*",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
-    }
-  ],
-  "redirects": [
-    {
-      "source": "/blog.html",
-      "destination": "/blog",
-      "permanent": true
-    }
-  ],
   "rewrites": [
-    {
-      "source": "/sitemap.xml",
-      "destination": "/api/discovery?view=sitemap"
-    },
-    {
-      "source": "/blog",
-      "destination": "/api/discovery?view=archive"
-    },
     {
       "source": "/blog/:slug",
       "destination": "/api/blog?slug=:slug"
