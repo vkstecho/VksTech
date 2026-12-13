@@ -8,13 +8,13 @@
 <meta name="robots" content="index, follow"/>
 <meta name="theme-color" content="#1a2744"/>
 <base href="/"/>
-<link rel="canonical" href="https://vkstech.com/blog"/>
+<link rel="canonical" href="https://www.vkstech.com/blog"/>
 
 <!-- Open Graph -->
 <meta property="og:type" content="website"/>
 <meta property="og:title" content="Blog & Articles — VKS Tech"/>
 <meta property="og:description" content="Insights from a decade in flexible packaging, Excel tips, career growth, and manufacturing excellence."/>
-<meta property="og:url" content="https://vkstech.com/blog"/>
+<meta property="og:url" content="https://www.vkstech.com/blog"/>
 <meta property="og:image" content="https://vkstech.com/assets/og-image.png"/>
 
 <!-- Favicons -->
@@ -180,6 +180,11 @@ footer a{color:var(--orange);text-decoration:none;font-weight:700;}
   .art-card{padding:20px 18px 32px;}
 }
 
+.article-directory { position:relative; max-width:1100px; margin:16px auto 40px; padding:0 5%; }
+.article-directory summary { cursor:pointer; font-weight:700; color:var(--navy); }
+.article-directory ul { padding:12px 0 0 1.5rem; columns:2 280px; column-gap:2rem; }
+.article-directory li { padding-bottom:.45rem; break-inside:avoid; }
+.article-directory a { color:var(--navy); text-decoration:underline; }
 </style>
 </head>
 <body>
@@ -254,6 +259,7 @@ footer a{color:var(--orange);text-decoration:none;font-weight:700;}
 <!-- Pagination -->
 <div class="pagination" id="pagination"></div>
 
+<!-- PUBLISHED_ARTICLE_DIRECTORY -->
 </div><!-- /#listView -->
 
 <footer>
@@ -612,7 +618,7 @@ async function showArticleBySlug(slug){
   var titleText = getEnText(b.title);
   document.title = titleText + ' — VKS Tech Blog';
   var canon = document.querySelector('link[rel="canonical"]');
-  if(canon) canon.setAttribute('href', 'https://vkstech.com/blog/' + slug);
+  if(canon) canon.setAttribute('href', 'https://www.vkstech.com/blog/' + slug);
 
   metaEl.innerHTML =
     '<span class="art-tag '+cat.cls+'">'+escH(cat.label)+'</span>'
