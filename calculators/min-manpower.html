@@ -106,6 +106,9 @@ input:focus{outline:none;border-color:var(--orange)}
 .footer{border-top:1px solid var(--border);padding:22px 5%;text-align:center;color:var(--muted);font-size:.85rem}
 .footer a{color:var(--orange);text-decoration:none;font-weight:600}
 @media(max-width:600px){.row.c3,.row.c2,.breakdown{grid-template-columns:1fr}.tb-nav{display:none}}
+html[lang="hi"] .mp-language[lang="en"],html:not([lang="hi"]) .mp-language[lang="hi"]{display:none}
+.mp-next{margin-top:16px;padding:12px 14px;border:1px solid var(--border);border-radius:10px;background:var(--bg2)}
+.mp-next a{color:var(--navy);font-weight:700;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -142,7 +145,9 @@ input:focus{outline:none;border-color:var(--orange)}
       <div><label data-i="lab_on_duty_crew_shift">On-duty crew / shift</label><input type="text" id="mm-onduty" value="8" readonly style="background:var(--bg2)"></div>
     </div>
 
-    <div class="sec">Shared / support (on-duty per shift)</div>
+    <div class="sec"><span class="mp-language" lang="en">Shared / support (add up all daily shifts)</span><span class="mp-language" lang="hi">सपोर्ट स्टाफ (दिन की सभी शिफ्ट जोड़ें)</span></div>
+    <p class="note mp-language" lang="en">Enter the on-duty support positions across the whole day. For one supervisor on each of 3 shifts, enter 3. For one supervisor total on day shift only, enter 1.</p>
+    <p class="note mp-language" lang="hi">पूरे दिन की शिफ्टों में सपोर्ट की ड्यूटी जोड़कर भरें। 3 शिफ्ट में हर शिफ्ट में 1 सुपरवाइज़र हो तो 3 भरें। सिर्फ दिन की शिफ्ट में 1 हो तो 1 भरें।</p>
     <div class="row c3">
       <div><label data-i="lab_engineers">Engineers</label><input type="number" id="mm-eng" value="1" min="0" oninput="calc()"></div>
       <div><label data-i="lab_supervisors">Supervisors</label><input type="number" id="mm-sup" value="1" min="0" oninput="calc()"></div>
@@ -158,7 +163,11 @@ input:focus{outline:none;border-color:var(--orange)}
       <div class="bitem"><div class="n" id="mm-shared">—</div><div class="l">Shared / support</div></div>
       <div class="bitem"><div class="n" id="mm-detail">—</div><div class="l">Relief × Buffer</div></div>
     </div>
-    <div class="note">For multi-machine types and engineering headcount with per-machine rates, use the full calculator on the <a href="/#calc-min-manpower" style="color:var(--orange);font-weight:700">homepage</a> or the <a href="https://manpower.vkstech.com" target="_blank" rel="noopener" style="color:var(--orange);font-weight:700">Man Power app</a>.</div>
+    <div class="note"><span class="mp-language" lang="en">Planning for different machine types? <a href="/#calc-min-manpower">Open the multi-machine calculator</a>.</span><span class="mp-language" lang="hi">अलग-अलग मशीनों की प्लानिंग कर रहे हैं? <a href="/#calc-min-manpower">मल्टी-मशीन कैलकुलेटर खोलें</a>।</span></div>
+    <div class="mp-next">
+      <div class="mp-language" lang="en"><strong>Got your headcount?</strong> See how shifts are arranged in a fictional team. <a href="https://manpower.vkstech.com/landing/roster-demo.html">Try a sample roster without signing in</a>.</div>
+      <div class="mp-language" lang="hi"><strong>हेडकाउंट निकाल लिया?</strong> देखें कि एक काल्पनिक टीम में शिफ्ट कैसे लगती हैं। <a href="https://manpower.vkstech.com/landing/roster-demo.html?lang=hi">बिना साइन-इन नमूना रोस्टर आज़माएँ</a>।</div>
+    </div>
   </div>
 
   <div class="explain">
