@@ -4,7 +4,7 @@
 
 const SUPABASE_URL = 'https://hozqkfvusazdneockkxf.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhvenFrZnZ1c2F6ZG5lb2Nra3hmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU5MjM3ODIsImV4cCI6MjA5MTQ5OTc4Mn0.OFFqme0Ov8BBieN75xDIv5-UeBrddFl-GUr_-8aL1yY';
-const SITE_URL = 'https://vkstech.com';
+const SITE_URL = 'https://www.vkstech.com';
 const ASSET_URL = 'https://www.vkstech.com'; // Use www. for assets to avoid redirect on images
 const GH_OWNER = 'vkstecho';
 const GH_REPO = 'VksTech';
