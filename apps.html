@@ -1,208 +1,95 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Apps by VKS Tech | PackLink, Man Power, Mentor, FitSutra, Cashly</title>
-<meta name="description" content="Industry and personal apps by VKS Tech: PackLink (packaging professional network + jobs), Man Power (team management), Mentor (1:1 guidance), Resume Builder, FitSutra and Cashly. Built by an engineer with a decade in flexible packaging."/>
-<meta name="keywords" content="PackLink, packaging jobs India, flexible packaging network, Man Power app, packaging workforce management, Mentor app, VKS Tech apps"/>
-<meta name="robots" content="index, follow"/>
-<meta name="theme-color" content="#1a2744"/>
-<link rel="canonical" href="https://www.vkstech.com/apps"/>
-<meta property="og:type" content="website"/>
-<meta property="og:site_name" content="VKS Tech"/>
-<meta property="og:title" content="Apps by VKS Tech | PackLink, Man Power, Mentor & more"/>
-<meta property="og:description" content="PackLink — the private network for flexible packaging professionals (jobs, directory, chats). Man Power, Mentor, Resume Builder, FitSutra and Cashly."/>
-<meta property="og:url" content="https://www.vkstech.com/apps"/>
-<meta property="og:image" content="https://vkstech.com/assets/og-image.png"/>
-<meta property="og:locale" content="en_IN"/>
-<meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="Apps by VKS Tech — PackLink, Man Power & more"/>
-<meta name="twitter:description" content="Industry network, workforce tools, mentorship and personal apps built from real plant experience."/>
-<meta name="twitter:image" content="https://vkstech.com/assets/og-image.png"/>
-<link rel="icon" href="assets/favicon.ico" sizes="any"/>
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png"/>
-<link rel="apple-touch-icon" sizes="180x180" href="assets/icon-vks180.png"/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "CollectionPage",
-      "url": "https://vkstech.com/apps",
-      "name": "Apps by VKS Tech",
-      "description": "Industry and personal apps: PackLink, Man Power, Mentor, Resume Builder, FitSutra, Cashly."
-    },
-    {
-      "@type": "SoftwareApplication",
-      "name": "PackLink",
-      "applicationCategory": "BusinessApplication",
-      "operatingSystem": "Web",
-      "url": "https://packlink.vkstech.com",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
-      "description": "Members-only network for flexible packaging professionals — verified profiles, job board (hiring & seeking), company pages, industry chats and resume tools."
-    },
-    {
-      "@type": "SoftwareApplication",
-      "name": "Man Power",
-      "applicationCategory": "BusinessApplication",
-      "operatingSystem": "Web",
-      "url": "https://manpower.vkstech.com",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
-      "description": "Workforce management for packaging plants — team upload, shift scheduling, leave, training and WhatsApp notifications."
-    },
-    {
-      "@type": "SoftwareApplication",
-      "name": "Mentor",
-      "applicationCategory": "EducationalApplication",
-      "operatingSystem": "Web",
-      "url": "https://mentor.vkstech.com/",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
-      "description": "One-to-one career and skills guidance from an industry engineer."
-    }
-  ]
-}
-</script>
-<style>
-:root{
-  --navy:#1a2744; --orange:#e85d26; --orange2:#f0733a; --teal:#0d8c7e;
-  --bg:#faf9f6; --bg2:#f3f1ec; --card:#fff; --border:#e8e4dc; --muted:#5c6b7a;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--navy);line-height:1.6;-webkit-font-smoothing:antialiased}
-.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 5%;background:rgba(250,249,246,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50}
-.tb-brand{display:flex;align-items:center;text-decoration:none;color:var(--navy);font-weight:800;font-size:1.15rem}
-.vks-tech{color:var(--orange);margin-left:2px}
-.tb-nav{display:flex;gap:6px;flex-wrap:wrap}
-.tb-nav a{color:var(--muted);text-decoration:none;font-size:.84rem;font-weight:600;padding:8px 12px;border-radius:8px;transition:background .15s,color .15s}
-.tb-nav a:hover,.tb-nav a.active{background:rgba(232,93,38,.08);color:var(--orange)}
-.hero{padding:48px 5% 20px;max-width:960px;margin:0 auto}
-.hero-eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--orange);margin-bottom:10px}
-.hero h1{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;line-height:1.2;margin-bottom:14px}
-.hero h1 span{color:var(--orange)}
-.hero p{color:var(--muted);font-size:1.05rem;max-width:640px;line-height:1.7}
-.section{max-width:960px;margin:0 auto;padding:10px 5% 50px}
-.subcat{font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#64748b;margin:28px 0 12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px 20px;text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:border-color .2s,box-shadow .2s;position:relative;overflow:hidden}
-.card:hover{border-color:var(--orange);box-shadow:0 10px 32px rgba(26,39,68,.09)}
-.card .bar{position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--orange),var(--teal))}
-.card-icon{width:52px;height:52px;border-radius:12px;object-fit:cover;margin-bottom:14px}
-.card h2{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;margin-bottom:8px}
-.card p{font-size:.9rem;color:var(--muted);line-height:1.55;flex:1}
-.card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:16px;padding-top:12px;border-top:1px solid var(--border)}
-.tag{font-size:.72rem;font-weight:700;background:rgba(232,93,38,.1);color:var(--orange);padding:4px 10px;border-radius:999px}
-.clink{font-size:.85rem;font-weight:700;color:var(--orange)}
-.highlight{border-color:rgba(232,93,38,.35);background:linear-gradient(180deg,#fff 60%,rgba(232,93,38,.04))}
-.cta-bar{margin-top:36px;padding:22px 24px;background:linear-gradient(135deg,rgba(232,93,38,.08),rgba(13,140,126,.06));border:1px solid rgba(232,93,38,.2);border-radius:14px;text-align:center}
-.cta-bar p{margin-bottom:12px;color:var(--navy);font-weight:600}
-.btn{display:inline-flex;align-items:center;gap:8px;background:var(--orange);color:#fff;font-weight:700;font-size:.92rem;padding:12px 22px;border-radius:10px;text-decoration:none}
-.btn:hover{background:var(--orange2)}
-.footer{border-top:1px solid var(--border);padding:28px 5%;text-align:center;color:var(--muted);font-size:.85rem}
-.footer a{color:var(--orange);text-decoration:none;font-weight:600}
-@media(max-width:600px){.tb-nav{display:none}}
-</style>
-</head>
-<body>
-<div class="topbar">
-  <a href="/" class="tb-brand" aria-label="VKS Tech home">
-    <img src="assets/logo.jpeg" alt="" width="32" height="32" style="height:32px;width:32px;border-radius:50%;object-fit:cover;margin-right:8px" onerror="this.style.display='none'"/>
-    <span>VKS</span><span class="vks-tech">Tech</span>
-  </a>
-  <nav class="tb-nav" aria-label="Secondary">
-    <a href="/" data-i="nav_home">Home</a>
-    <a href="/apps" class="active" data-i="nav_ind">Apps</a>
-    <a href="/calculators" data-i="nav_calc">Calculators</a>
-    <a href="/downloads" data-i="nav_downloads">Free Downloads</a>
-    <a href="/blog" data-i="nav_blog">Blog</a>
-    <a href="/consulting?service=tools#audit" data-i="nav_req_short">Request</a>
-  <div class="lang-pills" role="group" aria-label="Language" style="display:flex;gap:4px;align-items:center;margin-left:8px">
-    <button type="button" class="lpill active" onclick="setLang('en')" style="border:1px solid #e2e8f0;background:#fff;border-radius:999px;padding:4px 10px;font-size:.75rem;font-weight:700;cursor:pointer">EN</button>
-    <button type="button" class="lpill" onclick="setLang('hi')" style="border:1px solid #e2e8f0;background:#fff;border-radius:999px;padding:4px 10px;font-size:.75rem;font-weight:700;cursor:pointer">हिं</button>
-  </div>
-  </nav>
-</div>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apps and Tools | VKS Tech</title>
+<meta name="description" content="Open ManPower for shift planning and leave, Mentor for AI and Excel, Resume Builder, PackLink, FitSutra, Cashly and free calculators.">
+<link rel="canonical" href="https://www.vkstech.com/apps">
+<link rel="alternate" hreflang="en-IN" href="https://www.vkstech.com/apps">
+<link rel="alternate" hreflang="hi-IN" href="https://www.vkstech.com/apps?lang=hi">
+<link rel="alternate" hreflang="x-default" href="https://www.vkstech.com/apps">
+<meta property="og:type" content="website"><meta property="og:url" content="https://www.vkstech.com/apps">
+<meta property="og:title" content="Apps and Tools | VKS Tech"><meta property="og:description" content="Open ManPower for shift planning and leave, Mentor for AI and Excel, Resume Builder, PackLink, FitSutra, Cashly and free calculators.">
+<meta property="og:image" content="https://www.vkstech.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#00672b">
+<link rel="icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/icon-vks180.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Apps and Tools | VKS Tech","url":"https://www.vkstech.com/apps","description":"Open ManPower for shift planning and leave, Mentor for AI and Excel, Resume Builder, PackLink, FitSutra, Cashly and free calculators.","inLanguage":["en-IN","hi-IN"],"publisher":{"@type":"Organization","name":"VKS Tech","url":"https://www.vkstech.com/","logo":"https://www.vkstech.com/assets/vkslogo512.png","founder":{"@type":"Person","name":"Vivek Kumar"},"sameAs":["https://www.youtube.com/@VKSTechPro","https://www.linkedin.com/in/vivekvkstech"]}}</script>
+<link rel="stylesheet" href="/vks-nav.css">
+<script defer src="/vks-nav.js"></script>
+<link rel="stylesheet" href="/vks-hub.css">
+<link rel="preload" href="/assets/vks/inter.woff2" as="font" type="font/woff2" crossorigin>
+<script defer src="/vks-hub.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="/js/app.js"></script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head><body data-page="apps">
+<a class="skip" href="#main"><span data-hi="सीधे मुख्य भाग पर जाएँ">Skip to content</span></a>
+<header class="mast"><div class="header-in">
+ <a class="brand" href="/"><img src="/assets/logo.jpeg" width="58" height="58" alt="">VKS Tech</a>
+ <nav class="wide" aria-label="Main"><a href="https://mentor.vkstech.com/">Mentor</a><details class="current"><summary><span data-hi="ऐप्स और टूल्स">Apps &amp; Tools</span><svg aria-hidden="true" class="ico i-down" viewBox="0 0 24 24" stroke-width="1.9" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="m5 9 7 7 7-7"/></svg></summary><div><a href="/apps"><span data-hi="ऐप्स और टूल्स">Apps &amp; Tools</span></a><a href="https://manpower.vkstech.com/">ManPower</a><a href="https://resume.vkstech.com/resume/"><span data-hi="रिज़्यूमे बनाएँ">Resume Builder</span></a><a href="/learn"><span data-hi="क्या सीखें">Learning topics</span></a></div></details>
+<details><summary><span data-hi="इंडस्ट्री">Industry</span><svg aria-hidden="true" class="ico i-down" viewBox="0 0 24 24" stroke-width="1.9" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="m5 9 7 7 7-7"/></svg></summary><div><a href="/industry"><span data-hi="उद्योग के लिए समाधान">Industry Solutions</span></a><a href="/calculators"><span data-hi="कैलकुलेटर">Calculators</span></a><a href="/downloads"><span data-hi="डाउनलोड">Downloads</span></a><a href="/consulting"><span data-hi="कंसल्टिंग">Consulting</span></a></div></details>
+<details><summary><span data-hi="व्लॉग और ब्लॉग">Vlogs &amp; Blogs</span><svg aria-hidden="true" class="ico i-down" viewBox="0 0 24 24" stroke-width="1.9" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="m5 9 7 7 7-7"/></svg></summary><div><a href="/youtube"><span data-hi="इंडस्ट्री व्लॉग्स">Industry Vlogs</span></a><a href="/blog"><span data-hi="इंडस्ट्री ब्लॉग्स">Industry Blogs</span></a></div></details>
+<details><summary><span data-hi="परिचय">About</span><svg aria-hidden="true" class="ico i-down" viewBox="0 0 24 24" stroke-width="1.9" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="m5 9 7 7 7-7"/></svg></summary><div><a href="/#career-journey"><span data-hi="करियर का सफ़र">Career Journey</span></a><a href="/#testimonials"><span data-hi="लोगों की राय">Testimonials</span></a><a href="/people"><span data-hi="हमारे साथी">People</span></a></div></details></nav>
+ <div class="language" aria-label="Language"><button type="button" lang="en" data-lang="en">EN</button> / <button type="button" lang="hi" data-lang="hi">हिन्दी</button></div>
+ <a href="#contact" class="outline contact-link"><span data-hi="संपर्क">Contact</span></a>
+ <button id="menu" type="button" aria-label="Menu" aria-controls="mobile-nav" aria-expanded="false"><svg aria-hidden="true" class="ico i-menu" viewBox="0 0 24 24" stroke-width="1.9" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg><svg aria-hidden="true" class="ico i-close" viewBox="0 0 24 24" stroke-width="1.9" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+ <nav id="mobile-nav" aria-label="Mobile" hidden>
+ <h3><span data-hi="देखें">Explore</span></h3><a href="https://mentor.vkstech.com/"><img class="app-logo" alt="" src="/assets/icon-mentor512.jpg" width="72" height="72">Mentor<svg aria-hidden="true" class="ico i-right" viewBox="0 0 24 24" stroke-width="1.9" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg></a>
+<a href="/apps"><svg aria-hidden="true" class="ico i-file" viewBox="0 0 24 24" stroke-width="1.9" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 5h5"/></svg><span data-hi="ऐप्स और टूल्स">Apps &amp; Tools</span><svg aria-hidden="true" class="ico i-right" viewBox="0 0 24 24" stroke-width="1.9" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg></a>
+<a href="https://manpower.vkstech.com/"><img class="app-logo" alt="" src="/assets/icon-manpower512.png" width="72" height="72">ManPower<svg aria-hidden="true" class="ico i-right" viewBox="0 0 24 24" stroke-width="1.9" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg></a>
+<a href="/industry"><svg aria-hidden="true" class="ico i-box" viewBox="0 0 24 24" stroke-width="1.9" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="m2 7 10-5 10 5v11l-10 5-10-5zM2 7l10 5 10-5M12 12v11M7 4.5l10 5V15"/></svg><span data-hi="उद्योग के लिए समाधान">Industry Solutions</span><svg aria-hidden="true" class="ico i-right" viewBox="0 0 24 24" stroke-width="1.9" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg></a>
+<a href="/calculators"><svg aria-hidden="true" class="ico i-calc" viewBox="0 0 24 24" stroke-width="1.9" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="2" rx="3" width="18" height="20"/><path d="M7 7h10M8 12h.1M12 12h.1M16 12h.1M8 17h.1M12 17h.1M16 17h.1" stroke-width="2.6"/></svg><span data-hi="कैलकुलेटर">Calculators</span><svg aria-hidden="true" class="ico i-right" viewBox="0 0 24 24" stroke-width="1.9" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg></a>
+<a href="/downloads"><svg aria-hidden="true" class="ico i-download" viewBox="0 0 24 24" stroke-width="1.9" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2v14m-6-6 6 6 6-6M2 16v5h20v-5"/></svg><span data-hi="डाउनलोड">Downloads</span><svg aria-hidden="true" class="ico i-right" viewBox="0 0 24 24" stroke-width="1.9" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg></a>
+<h3><span data-hi="व्लॉग और ब्लॉग">Vlogs &amp; Blogs</span></h3><a href="/youtube"><svg aria-hidden="true" class="ico i-video" viewBox="0 0 24 24" stroke-width="1.9" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg><span data-hi="इंडस्ट्री व्लॉग्स">Industry Vlogs</span><svg aria-hidden="true" class="ico i-right" viewBox="0 0 24 24" stroke-width="1.9" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg></a>
+<a href="/blog"><svg aria-hidden="true" class="ico i-blog" viewBox="0 0 24 24" stroke-width="1.9" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="2" rx="2" width="18" height="20"/><path d="M8 7h8m-8 5h8m-8 5h5"/></svg><span data-hi="इंडस्ट्री ब्लॉग्स">Industry Blogs</span><svg aria-hidden="true" class="ico i-right" viewBox="0 0 24 24" stroke-width="1.9" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg></a>
+<h3><span data-hi="परिचय">About</span></h3><a href="/#career-journey"><svg aria-hidden="true" class="ico i-person" viewBox="0 0 24 24" stroke-width="1.9" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="7" r="5"/><path d="M2 22a10 8 0 0 1 20 0z"/></svg><span data-hi="करियर का सफ़र">Career Journey</span><svg aria-hidden="true" class="ico i-right" viewBox="0 0 24 24" stroke-width="1.9" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg></a>
+<a href="/#testimonials"><svg aria-hidden="true" class="ico i-quote" viewBox="0 0 24 24" stroke-width="1.9" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M1 17Q0 8 10 4v2Q5 9 5 13a4 4 0 1 1-4 4m12 0Q12 8 22 4v2q-5 3-5 7a4 4 0 1 1-4 4"/></svg><span data-hi="लोगों की राय">Testimonials</span><svg aria-hidden="true" class="ico i-right" viewBox="0 0 24 24" stroke-width="1.9" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg></a>
+<a href="/people"><svg aria-hidden="true" class="ico i-people" viewBox="0 0 24 24" stroke-width="1.9" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><circle cx="7" cy="8" r="3"/><circle cx="18" cy="8" r="3"/><path d="M1 19q1-9 11-5m0 5q1-9 11-4"/></svg><span data-hi="हमारे साथी">People</span><svg aria-hidden="true" class="ico i-right" viewBox="0 0 24 24" stroke-width="1.9" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg></a>
+ <a class="green" href="#contact"><span data-hi="संपर्क करें">Contact</span></a></nav>
+</div></header>
+<main id="main"><div class="wrap directory">
+<div class="page-title"><h1><span data-hi="ऐप्स और टूल्स">Apps &amp; Tools</span></h1><form class="search" role="search" autocomplete="off"><svg aria-hidden="true" class="ico i-search" viewBox="0 0 24 24" stroke-width="1.9" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input id="finder" type="search" placeholder="Find an app" data-ph="ऐप खोजें" aria-label="Find an app" maxlength="120" >
+ </form></div>
+<section class="spotlight" data-key="man power manpower duty roster leave staff schedule attendance शिफ्ट छुट्टी ड्यूटी हाजिरी मैनपावर">
+ <picture><source media="(max-width: 760px)" srcset="/assets/vks/vks-phone.webp"><img src="/assets/vks/vks-roster.webp" alt="" decoding="async"></picture><div class="spot-copy"><img class="app-logo" alt="" src="/assets/icon-manpower512.png" width="72" height="72"><div><h2>ManPower</h2><p><span data-hi="शिफ़्ट बनाएँ और छुट्टियाँ संभालें।">Plan shifts and manage leave.</span></p></div></div>
+ <div class="actions"><a class="green" href="https://manpower.vkstech.com/"><span data-hi="ManPower खोलें">Open ManPower</span> <svg aria-hidden="true" class="ico i-open" viewBox="0 0 24 24" stroke-width="1.9" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+ <a class="demo" href="https://www.youtube.com/watch?v=984JBJdqxAw"><svg aria-hidden="true" class="ico i-play" viewBox="0 0 24 24" stroke-width="1.9" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z" stroke="none" fill="currentColor"/></svg><span data-hi="डेमो देखें">Watch demo</span></a></div></section>
+<h2 id="more"><span data-hi="VKS Tech के और ऐप्स">More VKS Tech apps</span></h2>
+<p id="count" role="status" hidden></p><div class="rows">
+<a href="https://mentor.vkstech.com/" class="app-row row-mentor" data-key="career सीखें training coaching guidance शिक्षा">
+ <span class="row-icon"><img class="app-logo" alt="" src="/assets/icon-mentor512.jpg" width="72" height="72"></span>
+ <div><h3>Mentor</h3><p><span data-hi="AI, Excel और करियर स्किल्स सीखें">Learn AI, Excel and career skills</span></p></div><svg aria-hidden="true" class="ico i-open" viewBox="0 0 24 24" stroke-width="1.9" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
 
-<header class="hero">
-  <div class="hero-eyebrow" data-i="ap_eyebrow">Apps built from real problems</div>
-  <h1 data-i="ap_title">Industry &amp; Personal <span>Apps</span></h1>
-  <p data-i="ap_sub">Tools for flexible packaging professionals and everyday life. PackLink connects the industry. Man Power runs the shop floor. Mentor, Resume Builder, FitSutra and Cashly cover career and personal growth.</p>
-</header>
+<a href="https://resume.vkstech.com/resume/" class="app-row row-resume" data-key="cv biodata नौकरी रेज़्यूमे बायोडाटा">
+ <span class="row-icon"><img class="app-logo" alt="" src="/assets/icon-resume512.jpg" width="72" height="72"></span>
+ <div><h3>Resume Builder</h3><p><span data-hi="रिज़्यूमे बनाकर PDF में सेव करें">Create a resume and save it as a PDF</span></p></div><svg aria-hidden="true" class="ico i-open" viewBox="0 0 24 24" stroke-width="1.9" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
 
-<section class="section">
-  <div class="subcat">Flexible Packaging Industry</div>
-  <div class="grid">
+<a href="https://packlink.vkstech.com/" class="app-row row-packlink" data-key="industry hiring vacancy jobs naukri जॉब">
+ <span class="row-icon"><img class="app-logo" alt="" src="/assets/icon-packlink512.png" width="72" height="72"></span>
+ <div><h3>PackLink</h3><p><span data-hi="पैकेजिंग में नौकरी और नए संपर्क पाएँ">Find packaging jobs and connect</span></p></div><svg aria-hidden="true" class="ico i-open" viewBox="0 0 24 24" stroke-width="1.9" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
 
-    <a class="card highlight" href="https://packlink.vkstech.com" target="_blank" rel="noopener">
-      <div class="bar"></div>
-      <img class="card-icon" src="assets/icon-packlink512.png" alt="PackLink" width="52" height="52" loading="lazy"/>
-      <h2>PackLink</h2>
-      <p>The private network for flexible packaging professionals. Verified colleagues, job board (hiring &amp; seeking), company profiles (UFlex, SRF, Cosmo, JPFL &amp; more), industry chats and resume tools. Built by VKS Tech for people who actually work in the plants.</p>
-      <div class="card-foot"><span class="tag">🔥 LIVE · Jobs + Network</span><span class="clink" data-i="ap_open_pl">Open PackLink →</span></div>
-    </a>
+<a href="https://fitsutra.vkstech.com/" class="app-row row-fitsutra" data-key="health exercise gym सेहत">
+ <span class="row-icon"><img class="app-logo" alt="" src="/assets/icon-fitsutra512.png" width="72" height="72"></span>
+ <div><h3>FitSutra</h3><p><span data-hi="अपनी कसरत और फिटनेस पर नज़र रखें">Track workouts and fitness goals</span></p></div><svg aria-hidden="true" class="ico i-open" viewBox="0 0 24 24" stroke-width="1.9" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
 
-    <a class="card" href="https://manpower.vkstech.com" target="_blank" rel="noopener">
-      <div class="bar"></div>
-      <img class="card-icon" src="assets/icon-manpower512.png" alt="Man Power" width="52" height="52" loading="lazy"/>
-      <h2>Man Power</h2>
-      <p>Complete workforce management for packaging plants. Phone OTP login, Excel team upload, shift scheduling with smart filters, leave &amp; reports, training modules, attendance and WhatsApp notifications.</p>
-      <div class="card-foot"><span class="tag">🔥 LIVE · New</span><span class="clink" data-i="ap_open">Open App →</span></div>
-    </a>
+<a href="https://cashly.vkstech.com/" class="app-row row-cashly" data-key="budget paisa खर्चा money finance">
+ <span class="row-icon"><img class="app-logo" alt="" src="/assets/icon-cashly512.png" width="72" height="72"></span>
+ <div><h3>Cashly</h3><p><span data-hi="खर्च और बचत का हिसाब रखें">Track spending and savings</span></p></div><svg aria-hidden="true" class="ico i-open" viewBox="0 0 24 24" stroke-width="1.9" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
 
-    <a class="card" href="https://manpower.vkstech.com/resume-builder/" target="_blank" rel="noopener">
-      <div class="bar"></div>
-      <img class="card-icon" src="assets/icon-resume512.jpg" alt="Resume Builder" width="52" height="52" loading="lazy"/>
-      <h2>AI Resume Builder</h2>
-      <p>Build a clean, ATS-friendly resume tailored for packaging and manufacturing roles. Part of the Man Power suite.</p>
-      <div class="card-foot"><span class="tag">🔥 LIVE</span><span class="clink" data-i="ap_open_short">Open →</span></div>
-    </a>
-
-    <a class="card" href="https://mentor.vkstech.com/" target="_blank" rel="noopener">
-      <div class="bar"></div>
-      <img class="card-icon" src="assets/mentor-icon.jpg" alt="Mentor" width="52" height="52" loading="lazy" onerror="this.src='assets/icon-vks180.png'"/>
-      <h2>Mentor</h2>
-      <p>One-to-one guidance on AI tools, Excel, career skills and personal finance — from someone who has lived the packaging plant path.</p>
-      <div class="card-foot"><span class="tag">🔥 LIVE</span><span class="clink" data-i="ap_book">Book session →</span></div>
-    </a>
-
-  </div>
-
-  <div class="subcat">Lifestyle &amp; Personal</div>
-  <div class="grid">
-
-    <a class="card" href="https://fitsutra.vkstech.com" target="_blank" rel="noopener">
-      <div class="bar"></div>
-      <img class="card-icon" src="assets/icon-fitsutra512.png" alt="FitSutra" width="52" height="52" loading="lazy"/>
-      <h2>FitSutra</h2>
-      <p>Personal health and fitness companion — track workouts, nutrition and wellness goals with a simple, focused interface.</p>
-      <div class="card-foot"><span class="tag">🔥 LIVE</span><span class="clink" data-i="ap_open">Open App →</span></div>
-    </a>
-
-    <a class="card" href="https://cashly.vkstech.com" target="_blank" rel="noopener">
-      <div class="bar"></div>
-      <img class="card-icon" src="assets/icon-cashly512.png" alt="Cashly" width="52" height="52" loading="lazy"/>
-      <h2>Cashly</h2>
-      <p>Track expenses, budgets, savings and investments. Built for Indian users — rupee-native, with clear insights on where money actually goes.</p>
-      <div class="card-foot"><span class="tag">🔥 LIVE</span><span class="clink" data-i="ap_open">Open App →</span></div>
-    </a>
-
-  </div>
-
-  <div class="cta-bar">
-    <p><span data-i="ap_req">Need an app for your plant? Tell us what your team needs.</span></p>
-    <a class="btn" href="/consulting?service=tools#audit" data-i="ap_req_btn">Request an App →</a>
-  </div>
-</section>
-
-<footer class="footer">
-  <p>© <span id="y">2026</span> <a href="/">VKS Tech</a> · Built by Vivek Kumar</p>
-  <p style="margin-top:8px"><a href="/calculators" data-i="nav_calc">Calculators</a> · <a href="/downloads" data-i="nav_downloads">Free Downloads</a> · <a href="/blog" data-i="nav_blog">Blog</a> · <a href="https://packlink.vkstech.com" target="_blank" rel="noopener">PackLink</a></p>
-</footer>
-<script>document.getElementById('y').textContent=new Date().getFullYear();</script>
-<script src="/js/page-i18n.js" defer></script>
-</body>
-</html>
+<a href="/calculators" class="app-row row-calc" data-key="calculation micron film किलो">
+ <span class="row-icon"><svg aria-hidden="true" class="ico i-calc" viewBox="0 0 24 24" stroke-width="1.9" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="2" rx="3" width="18" height="20"/><path d="M7 7h10M8 12h.1M12 12h.1M16 12h.1M8 17h.1M12 17h.1M16 17h.1" stroke-width="2.6"/></svg></span>
+ <div><h3><span data-hi="मुफ़्त कैलकुलेटर">Free calculators</span></h3><p><span data-hi="रोल का वज़न, GSM, मैनपावर और बहुत कुछ">Roll weight, GSM, manpower and more</span></p></div><svg aria-hidden="true" class="ico i-go" viewBox="0 0 24 24" stroke-width="1.9" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h18M14 5l7 7-7 7"/></svg></a></div>
+<p class="request"><a class="text-link" href="/consulting?service=tools#audit"><span data-hi="अपनी ज़रूरत का ऐप बनवाएँ">Request a custom app</span> <svg aria-hidden="true" class="ico i-go" viewBox="0 0 24 24" stroke-width="1.9" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h18M14 5l7 7-7 7"/></svg></a></p></div></main>
+<footer><div class="footrow"><a class="brand" href="/"><img src="/assets/logo.jpeg" width="58" height="58" alt="">VKS Tech</a><a href="/people"><span data-hi="हमारे साथी">People</span></a><a href="#contact"><span data-hi="संपर्क">Contact</span></a><a href="/business-information#privacy"><span data-hi="गोपनीयता">Privacy</span></a><a href="https://www.youtube.com/@VKSTechPro">YouTube</a></div>
+<div class="footinfo" id="contact">
+<section><h2><span data-hi="VKS Tech से संपर्क करें">Contact VKS Tech</span></h2>
+ <div class="actions"><a class="green" href="https://wa.me/918929394920?text=%5BVKS%20Tech%20Website%5D%20General%20enquiry%20%E2%80%94%20">WhatsApp <svg aria-hidden="true" class="ico i-open" viewBox="0 0 24 24" stroke-width="1.9" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="mailto:Care@vkstech.com">Care@vkstech.com</a></div>
+ <p><a href="/consulting#audit"><span data-hi="15 मिनट के मुफ़्त प्लांट ऑडिट के लिए पूछें">Request a free 15-minute plant audit</span> →</a></p>
+ <p><a href="https://www.linkedin.com/in/vivekvkstech">LinkedIn</a> · <a href="https://whatsapp.com/channel/0029VbE4IsG4IBhH4Pub832T"><span data-hi="WhatsApp चैनल">WhatsApp Channel</span></a> · <a href="/offer"><span data-hi="सभी सेवाएँ">All services</span></a></p></section>
+<section id="newsletter"><h2><span data-hi="ईमेल पर नई गाइड पाएँ">Get new guides by email</span></h2>
+ <form id="updates"><input id="nlName" required maxlength="100" autocomplete="name" placeholder="Your name" aria-label="Your name" data-ph="आपका नाम"><input type="email" id="nlEmail" required maxlength="254" autocomplete="email" placeholder="Email address" aria-label="Email address" data-ph="ईमेल पता"><input id="nlHp" hidden tabindex="-1" autocomplete="off"><button class="green" type="submit"><span data-hi="सदस्यता लें">Subscribe</span></button></form>
+ <p role="status" id="nlMsg"></p><p><a href="/business-information"><span data-hi="व्यवसाय और भुगतान की जानकारी">Business and payment information</span></a></p></section></div>
+ <div class="legal"><span data-hi="ऑनलाइन भुगतान सिर्फ़ Mentor के लर्निंग सेशन और सब्सक्रिप्शन के लिए है। कंसल्टिंग और कस्टम टूल्स के लिए हमसे सीधे संपर्क करें।">Online payments are only for learning sessions and subscriptions on Mentor. Contact us directly for consulting and custom tools.</span><span>© 2026 VKS Tech</span></div></footer>
+</body></html>

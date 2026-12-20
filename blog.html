@@ -15,7 +15,7 @@
 <meta property="og:title" content="Blog & Articles — VKS Tech"/>
 <meta property="og:description" content="Insights from a decade in flexible packaging, Excel tips, career growth, and manufacturing excellence."/>
 <meta property="og:url" content="https://www.vkstech.com/blog"/>
-<meta property="og:image" content="https://vkstech.com/assets/og-image.png"/>
+<meta property="og:image" content="https://www.vkstech.com/assets/og-image.png"/>
 
 <!-- Favicons -->
 <link rel="icon" href="assets/favicon.ico" sizes="any"/>
@@ -186,8 +186,9 @@ footer a{color:var(--orange);text-decoration:none;font-weight:700;}
 .article-directory li{padding-bottom:.45rem;break-inside:avoid}
 .article-directory a{color:var(--navy);text-decoration:underline}
 </style>
+<link rel="stylesheet" href="/vks-nav.css">
 </head>
-<body>
+<body class="vks-resource">
 
 <div class="pg"><div class="b1"></div><div class="b2"></div></div>
 
@@ -213,9 +214,9 @@ footer a{color:var(--orange);text-decoration:none;font-weight:700;}
 
 <!-- Hero -->
 <header class="hero">
-  <div class="hero-eyebrow">📝 Knowledge Hub</div>
-  <h1>Blog & <span>Articles</span></h1>
-  <p>Insights from a decade in flexible packaging — production tips, Excel tutorials, career growth, and manufacturing excellence. All free, all from real industry experience.</p>
+  <div class="hero-eyebrow"><span data-hi="VKS Tech गाइड">VKS Tech guides</span></div>
+  <h1><span data-hi="इंडस्ट्री ब्लॉग्स">Industry Blogs</span></h1>
+  <p><span data-hi="प्रोडक्शन, Excel, फ़्लेक्सिबल पैकेजिंग और करियर से जुड़ी गाइड पढ़ें।">Practical guides to production, Excel, flexible packaging and career growth.</span></p>
 </header>
 
 <!-- Filters & search -->
@@ -223,7 +224,7 @@ footer a{color:var(--orange);text-decoration:none;font-weight:700;}
   <div class="search-row">
     <div class="search-box">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-      <input type="search" id="searchInput" placeholder="Search blogs by title, summary, content..." aria-label="Search blogs"/>
+      <input type="search" id="searchInput" placeholder="Search articles" data-ph="लेख खोजें" aria-label="Search blogs"/>
     </div>
     <select class="sort-select" id="sortSelect" aria-label="Sort blogs">
       <option value="newest">↓ Newest first</option>
@@ -232,12 +233,12 @@ footer a{color:var(--orange);text-decoration:none;font-weight:700;}
   </div>
 
   <div class="cat-row">
-    <button class="cat-pill active" data-cat="all">All</button>
-    <button class="cat-pill" data-cat="packaging">Flexible Packaging</button>
-    <button class="cat-pill" data-cat="excel">Excel & Formulas</button>
-    <button class="cat-pill" data-cat="career">Career & Growth</button>
-    <button class="cat-pill" data-cat="tech">Tech & Tools</button>
-    <button class="cat-pill" data-cat="manufacturing">Manufacturing Excellence</button>
+    <button class="cat-pill active" data-cat="all"><span data-hi="सभी">All</span></button>
+    <button class="cat-pill" data-cat="packaging"><span data-hi="फ़्लेक्सिबल पैकेजिंग">Flexible Packaging</span></button>
+    <button class="cat-pill" data-cat="excel"><span data-hi="Excel और फ़ॉर्मूले">Excel & Formulas</span></button>
+    <button class="cat-pill" data-cat="career"><span data-hi="करियर">Career & Growth</span></button>
+    <button class="cat-pill" data-cat="tech"><span data-hi="टेक और टूल्स">Tech & Tools</span></button>
+    <button class="cat-pill" data-cat="manufacturing"><span data-hi="मैन्युफैक्चरिंग">Manufacturing Excellence</span></button>
   </div>
 
   <div class="subcat-row" id="subcatRow">
@@ -812,5 +813,6 @@ window.addEventListener('popstate', function(){
 </script>
 <!-- Vercel Web Analytics -->
 <script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/vks-nav.js"></script>
 </body>
 </html>

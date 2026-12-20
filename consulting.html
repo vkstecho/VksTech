@@ -12,7 +12,7 @@
 <meta property="og:title" content="Manufacturing Operations & Digital Automation Consulting | VKS Tech"/>
 <meta property="og:description" content="Cut reporting time 90%, reduce process defects, deploy custom Excel & web tools. Free 15-min plant audit."/>
 <meta property="og:url" content="https://www.vkstech.com/consulting"/>
-<meta property="og:image" content="https://vkstech.com/assets/og-image.png"/>
+<meta property="og:image" content="https://www.vkstech.com/assets/og-image.png"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <link rel="icon" href="assets/favicon.ico" sizes="any"/>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png"/>
@@ -27,21 +27,21 @@
   "@graph": [
     {
       "@type": "ProfessionalService",
-      "@id": "https://vkstech.com/consulting#service",
+      "@id": "https://www.vkstech.com/consulting#service",
       "name": "VKS Tech — Manufacturing Operations & Digital Automation Consulting",
       "description": "Flexible packaging process consulting, manufacturing KPI and Excel dashboard automation, custom plant calculators, and defect troubleshooting for packaging plants.",
-      "url": "https://vkstech.com/consulting",
-      "provider": { "@id": "https://vkstech.com/#vivek" },
+      "url": "https://www.vkstech.com/consulting",
+      "provider": { "@id": "https://www.vkstech.com/#vivek" },
       "areaServed": ["IN", "AE", "SA", "EU", "US", "GB", "ZA"],
       "serviceType": ["Manufacturing Consulting", "Excel Automation", "Process Excellence", "Flexible Packaging Consulting"]
     },
     {
       "@type": "Person",
-      "@id": "https://vkstech.com/#vivek",
+      "@id": "https://www.vkstech.com/#vivek",
       "name": "Vivek Kumar",
       "jobTitle": "Manufacturing Operations Consultant & App Builder",
       "description": "Mechanical Engineer with a decade of flexible packaging production leadership at UFlex, JPFL Films and GLS Polyfilms.",
-      "url": "https://vkstech.com/",
+      "url": "https://www.vkstech.com/",
       "sameAs": ["https://www.linkedin.com/in/vivekvkstech", "https://vkstech.com"],
       "alumniOf": [
         { "@type": "CollegeOrUniversity", "name": "National Institute of Technology Uttarakhand" },
@@ -91,8 +91,9 @@
     .svc-grid, .case-grid { grid-template-columns: 1fr; }
   }
 </style>
+<link rel="stylesheet" href="/vks-nav.css">
 </head>
-<body>
+<body class="vks-resource">
 <nav>
   <a href="/" class="nav-logo">
     <img src="assets/logo.jpeg" alt="VKS Tech" class="nav-logo-img" width="42" height="42" decoding="async"/>
@@ -122,7 +123,7 @@
 <header class="consult-hero">
   <div class="container">
     <div class="section-label" style="margin-bottom:10px" data-i="cs_label">For packaging plants · Consulting</div>
-    <h1 data-i="cs_h1">Manufacturing Operations &amp; <span>Digital Automation</span></h1>
+    <h1 data-hi="मैन्युफैक्चरिंग और डिजिटल ऑटोमेशन">Manufacturing Operations &amp; <span>Digital Automation</span></h1>
     <p class="lead" data-i="cs_lead">Help packaging plants cut reporting time, reduce process defects, and deploy practical Excel &amp; web tools — built by someone who has run the lines.</p>
     <div class="cta-row">
       <a href="#audit" class="btn-p" data-i="cs_btn1">Request a Free 15-Min Plant Audit</a>
@@ -346,5 +347,6 @@ function submitConsultForm(ev) {
 }
 document.getElementById('copyYear') && (document.getElementById('copyYear').textContent = new Date().getFullYear());
 </script>
+<script defer src="/vks-nav.js"></script>
 </body>
 </html>

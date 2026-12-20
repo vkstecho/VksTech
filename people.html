@@ -12,7 +12,7 @@
 <meta property="og:title" content="The People Behind This Journey | VKS Tech"/>
 <meta property="og:description" content="A page of gratitude — seniors, mentors and colleagues who made the journey possible."/>
 <meta property="og:url" content="https://www.vkstech.com/people"/>
-<meta property="og:image" content="https://vkstech.com/assets/og-image.png"/>
+<meta property="og:image" content="https://www.vkstech.com/assets/og-image.png"/>
 <link rel="icon" href="assets/favicon.ico" sizes="any"/>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png"/>
 <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-vks180.png"/>
@@ -75,8 +75,9 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(-
   .people-section h2{font-size:1.3rem;}
 }
 </style>
+<link rel="stylesheet" href="/vks-nav.css">
 </head>
-<body>
+<body class="vks-resource">
 <div class="pg"><div class="b1"></div><div class="b2"></div></div>
 
 <div class="topbar">
@@ -87,8 +88,8 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(-
 </div>
 
 <header class="hero reveal">
-  <div class="hero-eyebrow">❤️ With Gratitude</div>
-  <h1>The People Behind <span>This Journey</span></h1>
+  <div class="hero-eyebrow"><span data-hi="आभार सहित">With gratitude</span></div>
+  <h1><span data-hi="इस सफ़र के साथी">The People Behind This Journey</span></h1>
   <p class="hero-quote">"No one builds anything alone. Behind every line of code, every late-night idea, every doubt overcome — there are people who made it possible."</p>
 </header>
 
@@ -284,5 +285,6 @@ if('IntersectionObserver' in window){
   document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
 }
 </script>
+<script defer src="/vks-nav.js"></script>
 </body>
 </html>

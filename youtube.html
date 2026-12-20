@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>YouTube Channels | VKS Tech</title>
+<title>Industry Vlogs | VKS Tech</title>
 <meta name="description" content="VKS Tech YouTube — @VKSTechPro. Packaging, productivity, free calculators, Man Power app demos, and more. Curated playlists from one creator."/>
 <meta name="robots" content="index, follow"/>
 <meta name="theme-color" content="#1a2744"/>
@@ -11,10 +11,10 @@
 
 <!-- Open Graph -->
 <meta property="og:type" content="website"/>
-<meta property="og:title" content="YouTube Channels | VKS Tech"/>
-<meta property="og:description" content="Five YouTube channels, one creator. Finance, fitness, stories, productivity and everyday life — find every playlist in one place."/>
+<meta property="og:title" content="Industry Vlogs | VKS Tech"/>
+<meta property="og:description" content="Packaging, Excel and shift planning videos in Hindi and English from @VKSTechPro."/>
 <meta property="og:url" content="https://www.vkstech.com/youtube"/>
-<meta property="og:image" content="https://vkstech.com/assets/og-image.png"/>
+<meta property="og:image" content="https://www.vkstech.com/assets/og-image.png"/>
 
 <!-- Favicons -->
 <link rel="icon" href="assets/favicon.ico" sizes="any"/>
@@ -154,8 +154,9 @@ footer a:hover{color:var(--orange2);}
 .topbar{justify-content:flex-start;}
 
 </style>
+<link rel="stylesheet" href="/vks-nav.css">
 </head>
-<body>
+<body class="vks-resource">
 <div class="pg"><div class="b1"></div><div class="b2"></div></div>
 
 <div class="topbar">
@@ -168,29 +169,30 @@ footer a:hover{color:var(--orange2);}
 <main>
   <section class="hero">
     <div class="eyebrow">📺 VKS Tech on YouTube</div>
-    <h1><span id="ytPageCount">Channels</span>. <span class="accent">One creator.</span></h1>
-    <p>Finance, fitness, animated stories, productivity, and everyday life — every playlist, gathered in one place. Pick a channel and start watching.</p>
+    <h1><span data-hi="इंडस्ट्री व्लॉग्स">Industry Vlogs</span></h1>
+    <p><span data-hi="पैकेजिंग, Excel और ManPower के वीडियो हिन्दी और अंग्रेज़ी में देखें।">Watch packaging tutorials, practical Excel tips and ManPower demos in Hindi and English.</span></p>
+    <a href="https://www.youtube.com/@VKSTechPro" style="display:inline-block;margin-top:12px;color:#006529;font-weight:700">@VKSTechPro ↗</a>
   </section>
 
   <div id="channelsGrid" class="channels"></div>
   <div id="stateMsg" class="state"><div class="ico">⏳</div><p>Loading channels…</p></div>
 
   <section class="pl-section" id="playlistsSection" aria-label="Playlists from VKS Tech">
-    <h2>Playlists</h2>
-    <p class="vs-sub">Fetched automatically from the YouTube channel — title and thumbnail.</p>
+    <h2><span data-hi="प्लेलिस्ट">Playlists</span></h2>
+    <p class="vs-sub"><span data-hi="वीडियो देखने के लिए विषय चुनें।">Choose a topic to start watching.</span></p>
     <div class="pl-grid" id="playlistsGrid">
       <div class="pl-loading">Loading playlists…</div>
     </div>
   </section>
 
   <section class="videos-section" id="latestVideosSection" aria-label="Latest videos from VKS Tech">
-    <h2>Latest from VKS Tech</h2>
-    <p class="vs-sub">Newest uploads — titles and thumbnails update automatically from the channel.</p>
+    <h2><span data-hi="VKS Tech के नए वीडियो">Latest from VKS Tech</span></h2>
+    <p class="vs-sub"><span data-hi="@VKSTechPro के नए ट्यूटोरियल।">New tutorials from @VKSTechPro.</span></p>
     <div class="videos-grid" id="videosGrid">
       <div class="vid-loading">Loading videos…</div>
     </div>
     <div id="videosMoreWrap" style="display:none;text-align:center;margin-top:28px">
-      <button type="button" id="videosMoreBtn" class="vid-more-btn">Show all videos</button>
+      <button type="button" id="videosMoreBtn" class="vid-more-btn"><span data-hi="सभी वीडियो देखें">Show all videos</span></button>
       <p id="videosMoreStatus" class="vs-sub" style="margin:12px 0 0;display:none"></p>
     </div>
   </section>
@@ -244,15 +246,7 @@ async function loadChannels(){
     state.innerHTML = '<div class="ico">📺</div><p>Channels coming soon.</p>';
     return;
   }
-  (function(){
-    var n = channels.length;
-    var el = document.getElementById('ytPageCount');
-    if(el) el.textContent = (n === 1) ? '1 channel' : (n + ' channels');
-    var h1 = document.querySelector('.hero h1');
-    if(h1 && !document.getElementById('ytPageCount')){
-      h1.innerHTML = ((n===1)?'1 channel':(n+' channels')) + '. <span class="accent">One creator.</span>';
-    }
-  })();
+
 
 
   var plRes = await sb.from('youtube_playlists').select('*').order('sort_order',{ascending:true});
@@ -442,5 +436,6 @@ loadLatestVideos();
 </script>
 <!-- Vercel Web Analytics -->
 <script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/vks-nav.js"></script>
 </body>
 </html>

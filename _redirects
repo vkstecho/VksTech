@@ -3,11 +3,11 @@
 /mentor.html         https://mentor.vkstech.com/  301
 /mentorship          https://mentor.vkstech.com/  301
 /mentorship/*        https://mentor.vkstech.com/  301
-/resume              https://manpower.vkstech.com/resume-builder/  301
-/resume/             https://manpower.vkstech.com/resume-builder/  301
-/resume.html         https://manpower.vkstech.com/resume-builder/  301
-/resume-builder      https://manpower.vkstech.com/resume-builder/  301
-/resume-builder/*    https://manpower.vkstech.com/resume-builder/  301
+/resume              https://resume.vkstech.com/resume/  301
+/resume/             https://resume.vkstech.com/resume/  301
+/resume.html         https://resume.vkstech.com/resume/  301
+/resume-builder      https://resume.vkstech.com/resume/  301
+/resume-builder/*    https://resume.vkstech.com/resume/  301
 
 /downloads   /downloads.html   200
 /people      /people.html      200

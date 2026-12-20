@@ -1,0 +1,61 @@
+@font-face{font-family:Inter;src:url(/assets/vks/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Noto Sans Devanagari";src:url(/assets/vks/hindi.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CF4,U+1CF7-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B0A}
+/* Shared navigation */
+.mast, .mast *{box-sizing:border-box}
+.mast{--ink:#09110f;--accent:#00652a;--bar:clamp(68px,5vw,80px);position:sticky;top:0;background:white;z-index:1000;box-shadow:0 1px 0 #001a1010;font:700 clamp(15px,1.36vw,21px)/1.24 Inter,"Noto Sans Devanagari",Arial,sans-serif;color:var(--ink);letter-spacing:-.035em}
+.mast :is(button,summary,a){font:inherit;text-decoration:none;color:inherit;cursor:pointer;letter-spacing:inherit;white-space:nowrap;background:none;padding:0;margin:0;border:0}
+.mast :focus-visible{outline:3px solid #18814a;outline-offset:3px}
+.mast .ico{width:1.04em;height:1.04em;flex:none;display:inline-block;vertical-align:-.15em}
+.header-in{margin:auto;max-width:1600px;padding:0 2.2%;height:var(--bar);display:flex;align-items:center;justify-content:space-between;gap:2vw}
+.mast .brand,footer .brand{display:inline-flex;align-items:center;gap:.33em;font-weight:900;font-size:clamp(24px,2.54vw,40px);letter-spacing:-.055em;color:#070909}
+.brand img{width:1.63em;height:1.63em;border-radius:50%;box-shadow:0 2px 6px #00251635;object-fit:cover}
+.mast .wide{display:flex;align-items:center;justify-content:space-evenly;gap:1vw;flex:1}
+.mast details{position:relative;margin:0;padding:0;border:0}
+.mast summary{display:flex;align-items:center;gap:.27em;list-style:none;min-height:44px}
+.mast summary::-webkit-details-marker{display:none}
+.mast .wide>a,.mast summary{border-bottom:3px solid transparent;display:flex;min-height:44px;align-items:center;padding-top:3px}
+.mast .current summary,.mast details[open] summary,.mast .wide>a:hover,.mast summary:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.mast details[open] .ico{transform:rotate(180deg)}
+.mast details>div{position:absolute;top:100%;left:-16px;border:1px solid #dae4dd;background:white;box-shadow:0 10px 30px #04191423;border-radius:12px;padding:7px;font-size:.9em;min-width:12em}
+.mast details a{display:block;padding:12px 14px;text-align:left}
+.mast details a:hover,.mast details a:focus-visible{color:var(--accent);background:#edf9ef;border-radius:7px}
+.mast .language{display:flex;align-items:center;gap:5px;white-space:nowrap;font-weight:600}
+.language button{min-height:42px}
+.language button[aria-pressed=true]{font-weight:800;color:var(--accent)}
+.mast .outline{border:2px solid var(--accent);padding:.43em 1em;border-radius:8px;color:var(--accent)}
+.mast .outline:hover,.mast #mobile-nav .green{background:var(--accent);color:white}
+#menu,#mobile-nav,[hidden]{display:none!important}
+@media(max-width:1030px){
+ .mast{--bar:clamp(56px,14vw,69px);font-size:clamp(15px,4vw,18px)}
+ .mast .brand{font-size:clamp(21px,6.4vw,31px)}
+ .mast .language{margin-left:auto;font-weight:600}
+ .header-in{padding:0 4%;gap:4.5vw}
+ .mast .wide,.mast .contact-link{display:none}
+ #menu{display:grid!important;place-items:center;width:40px;height:44px;font-size:30px;margin-inline-end:-6px}
+ #menu[aria-expanded=false] .i-close,#menu[aria-expanded=true] .i-menu{display:none}
+ #mobile-nav:not([hidden]){display:block!important;position:absolute;top:100%;left:0;width:100%;padding:0 4% 1.2em;background:white;max-height:calc(100dvh - var(--bar));overflow:auto;overscroll-behavior:contain;border-top:1px solid #d6e4dc;box-shadow:0 16px 30px #00140a22}
+ #mobile-nav h3{padding:.24em .75em;background:#e9f8ea;color:#074917;font:800 1.16em/1.35 Inter,Arial,sans-serif;border-radius:9px;text-transform:uppercase;margin:.77em 0 0;letter-spacing:-.025em;text-align:left}
+ #mobile-nav a{display:flex;align-items:center;gap:1em;min-height:clamp(45px,11.8vw,55px);border-bottom:1px solid #dae0de;padding:5px 1em;font-size:1.16em;font-weight:750}
+ #mobile-nav a:last-child{justify-content:center;border-radius:10px;padding:12px;margin-top:.7em}
+ #mobile-nav .ico,#mobile-nav img{width:1.6em;height:1.6em;object-fit:contain;color:#064619;border-radius:7px}
+ #mobile-nav .i-right{margin-left:auto;width:1.13em}
+ body:has(#mobile-nav:not([hidden])){overflow:hidden}
+}
+@media(max-width:355px){.header-in{gap:2vw}.mast .brand{font-size:20px}.language{font-size:14px}}
+/* Keep the original calculators, directory, enquiry forms and content intact. */
+.vks-resource{--orange:#006529;--orange2:#004d20;--navy:#101c15;--teal:#086738;--bg:#fff;--muted:#495b50;--border:#d5ded7;--bg2:#eff9f0;background:#fff;color:#101c15;font-family:Inter,"Noto Sans Devanagari",Arial,sans-serif}
+.vks-resource :is(h1,h2,h3,.section-title,.calc-body h2,.result .val,.blog-title,.dl-title,.blog-card h3,.consult-hero h1,.offer-page-hero h1,.hero h1){font-family:Inter,"Noto Sans Devanagari",Arial,sans-serif;font-weight:800;letter-spacing:-.038em}
+.vks-resource :is(.hero,.consult-hero,.offer-page-hero){padding-block:clamp(28px,4vw,62px);background:#fcf7ed;margin-bottom:1em}
+.vks-resource .hero :is(.hero-eyebrow,.eyebrow),.vks-resource .section-label{font:700 .9rem/1.4 Inter,"Noto Sans Devanagari",sans-serif;color:#006529;letter-spacing:.025em;text-transform:none}
+.vks-resource .pg{display:none}
+.vks-resource :is(.hero h1,.consult-hero h1,.offer-page-hero h1){font-size:clamp(1.85rem,3.4vw,3.7rem);line-height:1.15}
+.vks-resource :is(.btn-p,.offer-btn.primary,.calc-cta,.cat-pill.active,.vid-more-btn,.cta-bar .btn:not(.btn-s),.card .lpill){background:#006529;border-color:#006529;border-radius:10px;color:white;box-shadow:none}
+.vks-resource .card .lpill{font:600 .95rem/1.3 Inter,"Noto Sans Devanagari",sans-serif;padding:11px 15px;cursor:pointer;border:0}
+.vks-resource .btn-s{border-radius:10px}
+.vks-resource .formula,.vks-resource .cta-bar{background:#eff9ef}
+.vks-resource .calc-cta{padding:7px 10px}
+.vks-resource :is(.card,.calc-item,.dl-card,.blog-card,.offer-card){border-color:#d5ded7;border-radius:14px}
+.vks-resource .cat-pill,.vks-resource .sort-select{font-family:Inter,"Noto Sans Devanagari",Arial,sans-serif}
+.vks-resource [id]{scroll-margin-top:88px}
+@media(max-width:650px){.vks-resource :is(.card input,.card select,.search-box input){font-size:16px}.vks-resource .cta-bar .btn{margin-block:5px}}
+
