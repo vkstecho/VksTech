@@ -106,7 +106,7 @@ Field IDs match the `id` attributes in the HTML (e.g. `cw-len`, `mc-jumbo`).
 ## Update 2026-09-27
 
 - Added **Man Power** card in Industry Apps section (first card), linking to https://manpower.vkstech.com
-- Asset: `manpower-icon.png` (copy of app icon-512)
+- Current app logos are `assets/icon-manpower.webp` and `assets/icon-fitsutra.webp`. Keep the PNG versions in sync for older links.
 - Sitemap entry for blog slug `man-power-team-management-app`
 - Blog package lives in sibling zip / `Blogs/51-man-power-team-management-app/`
 

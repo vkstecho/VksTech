@@ -11,7 +11,8 @@
 | `cover.png` | Default cover image |
 | `cover-en.png` | English cover variant |
 | `cover-hi.png` | Hindi cover variant |
-| `mp-logo-transparent.png` | App logo asset |
+| `cover.webp` | Original ManPower logo |
+| `cover.jpg` | JPEG cover for existing links |
 
 Replace the cover images with your designed versions (same 3-type pattern as blogs 15–28+) before publishing if you prefer custom artwork.
 
