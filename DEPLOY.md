@@ -16,7 +16,7 @@ vkstech-improved/
 └── DEPLOY.md           ← this file
 ```
 
-Keep your existing assets as-is: `logo.jpeg`, `icon512*.png`, `vivek.png`, `favicon*`, `manifest.json`, `sw.js`, `/blog`, `/youtube`, `/people`, etc.
+Keep your existing assets as-is: `logo.jpeg`, `icon512*.png`, `vivek.jpg`, `favicon*`, `manifest.json`, `sw.js`, `/blog`, `/youtube`, `/people`, etc.
 
 ## What was implemented (client-side)
 
