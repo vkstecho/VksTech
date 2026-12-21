@@ -1,9 +1,10 @@
-# Testimonials (do not maintain data here)
+# VKS Tech website testimonials
 
-**Source of truth:** https://github.com/vkstecho/manpower/tree/main/testimonials
+The homepage keeps the published testimonials in the `#voices` section of `index.html`. The website no longer depends on the ManPower repository for these cards. Changes here apply to the VKS Tech website only.
 
-- Data lives in `htmls/testimonials.html` (`TESTIMONIALS` array)
-- Photos live in `Images/<PersonFolder>/avatar.jpg`
+1. Confirm permission for the public statement, attribution and photograph.
+2. Copy one `figure.voice` in `#voices`. Set the name, role, workplace, initials and original English quote. Update the corresponding Hindi translations in `data-hi`. Leave the translation label in place.
+3. Add the matching WebP to `testimonials/photos/` and update the image path, dimensions and alt text. Keep the initials for visitors whose browsers cannot load the photo.
+4. Check both languages on mobile and desktop, including the arrows and **View all**. Publish the image and the card in one website update.
 
-Both **vkstech.com** and **mentor.vkstech.com** fetch that HTML and render cards automatically.
-To add a person: edit the Man Power repo only (see HOW_TO_USE.md there).
+The count and the full list come from the same figures. The sample JSON file is unused. To remove an entry, remove the figure and its image together.

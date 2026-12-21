@@ -186,38 +186,63 @@
       } catch {}
     });
   }
-  // Never execute script supplied by the shared testimonials document.
-  async function voices() {
-    const slot=$('#voices');
-    if(!slot) return;
-    for(const base of ['https://raw.githubusercontent.com/vkstecho/manpower/main/', 'https://cdn.jsdelivr.net/gh/vkstecho/manpower@main/']){
-      try {
-        const r=await fetch(base+'testimonials/htmls/testimonials.html',{credentials:'omit'});
-        if(!r.ok) continue;
-        const list=(await r.text()).match(/(?:const|let|var)\s+TESTIMONIALS\s*=\s*(\[[\s\S]*?\])\s*;/)?.[1];
-        if(!list) continue;
-        const data=JSON.parse(list.replace(/([{,]\s*)(\w+)\s*:/g,'$1"$2":').replace(/,\s*([\]}])/g,'$1'))
-          .filter(t=>t.name && (t.quote||t.text) && !/placeholder|sample learner/i.test(t.name));
-        if(!data.length) continue;
-        let current=0;
-        const paint=()=>{
-          const t=data[current], note=document.createElement('blockquote');
-          note.textContent=(t.quote||t.text)+' — '+t.name;
-          slot.replaceChildren(note);
-          if(data.length>1){
-            const next=document.createElement('button');
-            next.textContent=local('Next testimonial →','अगली राय →');
-            next.onclick=()=>{current=(current+1)%data.length;paint();};
-            slot.append(next);
-          }
+  // Testimonial markup is part of the page. Without JS the full list stays readable.
+  const voices = $('#voices');
+  if (voices) {
+    const cards = Array.from(voices.querySelectorAll('.voice'));
+    const controls = $('#voice-nav');
+    const counter = $('#voice-position');
+    const all = $('#voice-all');
+    const dialog = $('#voice-dialog');
+    let current = 0;
+    // Keep the name and initials visible even if an individual image fails.
+    function useInitials(event) {
+      if (event.target.matches('.voice-photo img')) event.target.hidden = true;
+    }
+    voices.addEventListener('error', useInitials, true);
+    for (const photo of voices.querySelectorAll('.voice-photo img')) {
+      if (photo.complete && !photo.naturalWidth) photo.hidden = true;
+    }
+    if (cards.length > 1) {
+      function select(index) {
+        current = (index + cards.length) % cards.length;
+        cards.forEach((card, i) => card.classList.toggle('active', i === current));
+        counter.textContent = (current + 1) + ' / ' + cards.length;
+      }
+      select(0);
+      voices.classList.add('paged');
+      controls.hidden = false;
+      $('#voice-prev').onclick = () => select(current - 1);
+      $('#voice-next').onclick = () => select(current + 1);
+      controls.onkeydown = e => {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        e.preventDefault();
+        select(current + (e.key === 'ArrowLeft' ? -1 : 1));
+      };
+      let start;
+      voices.addEventListener('touchstart', e => {
+        start = e.touches.length === 1 ? e.touches[0] : null;
+      }, {passive:true});
+      voices.addEventListener('touchend', e => {
+        if (!start || e.touches.length) return;
+        const dx = e.changedTouches[0].clientX - start.clientX;
+        const dy = e.changedTouches[0].clientY - start.clientY;
+        start = null;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > 2 * Math.abs(dy)) select(current + (dx < 0 ? 1 : -1));
+      }, {passive:true});
+      if (dialog?.showModal) {
+        const grid = dialog.querySelector('.voice-grid');
+        grid.addEventListener('error', useInitials, true);
+        all.hidden = false;
+        all.onclick = () => {
+          grid.replaceChildren(...cards.map(card => card.cloneNode(true)));
+          dialog.showModal();
+          dialog.scrollTop = 0;
         };
-        paint();
-        document.addEventListener('vkslanguage',paint);
-        return;
-      } catch {}
+        dialog.addEventListener('close', () => grid.replaceChildren());
+      }
     }
   }
-  voices();
   const form=$('#updates');
   form.onsubmit=async e=>{
     e.preventDefault();
