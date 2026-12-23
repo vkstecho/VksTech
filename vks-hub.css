@@ -332,6 +332,22 @@ dialog button{position:absolute;top:.6em;right:.6em;background:white;padding:.5e
  .intro>img{width:30%;float:left;margin-right:1em}
 }
 @media(max-width:355px){.card>div{padding-left:2vw}.card>div h3{font-size:15px}.quick a{font-size:10.8px}.section-head h2{font-size:20px}.journey{padding:.7em}.footinfo .actions{font-size:.9em}}
+/* Leave room for the card titles and links beneath the browser toolbar. */
+@media(min-width:1000px) and (min-aspect-ratio:9/5) and (max-height:880px){
+ .hero-inner{padding-block:min(1.5vw,24px)}
+ .hero p{margin-block:.4em .62em}
+ .card{display:grid;grid-template-columns:32% minmax(0,1fr)}
+ .card>picture{position:relative}
+ .card>picture>img{position:absolute;inset:0;height:100%;object-position:40% center}
+ #mentorship img{object-position:16% center}
+ #consulting-preview img{object-position:22% center}
+ .card>div{padding:.8em .68em}
+ .card h3{font-size:clamp(17px,1.38vw,22px)}
+ .card p{font-size:clamp(14px,1.16vw,18px);margin-block:.36em .6em}
+ .card b{font-size:clamp(15px,1.22vw,19px)}
+ .quick{margin-top:.62em;padding-block:.37em}
+ .quick :is(.ico,img){width:1.64em;height:1.64em}
+}
 @media(min-width:520px) and (max-width:760px){
  .hero-inner{display:grid;grid-template-columns:56% 44%;background:var(--warm)}
  .hero h1,.hero p{padding-inline:var(--pad) 0;z-index:1}
