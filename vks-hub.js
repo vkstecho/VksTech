@@ -20,9 +20,9 @@
     add('/downloads','Downloads','डाउनलोड','SOP excel template checklist guide work instructions formats documents एसओपी चेकलिस्ट फॉर्मेट');
     add('/blog','Industry Blogs','इंडस्ट्री ब्लॉग्स','articles guides learn लेख पढ़ें');
     add('/youtube','Industry Vlogs','इंडस्ट्री व्लॉग्स','youtube videos VKSTechPro videos यूट्यूब वीडियो');
-    add('/apps','Apps & Tools','ऐप्स और टूल्स','apps software applications');
-    add('/industry','Industry Solutions','इंडस्ट्री सॉल्यूशंस','plant manufacturing packaging production tools प्लांट उत्पादन पैकेजिंग');
-    add('/learn','Learn with Mentor','Mentor के साथ सीखें','free guides ai excel courses सीखना गाइड मुफ़्त मेंटर');
+    add('/apps','Apps & Productivity Tools','काम के ऐप्स और टूल्स','software applications');
+    add('/industry','Industrial Tools & Consulting','इंडस्ट्री के टूल्स और सलाह','industry solutions plant manufacturing packaging production tools प्लांट उत्पादन पैकेजिंग इंडस्ट्री सॉल्यूशंस');
+    add('/learn','Learn & Grow','सीखें और आगे बढ़ें','learn with Mentor free guides ai excel courses career Mentor के साथ सीखें सीखना गाइड मुफ़्त मेंटर');
     add('/consulting','Plant consulting','प्लांट कंसल्टिंग','kpi process dashboard reporting automation projects consultancy excel सुधार रिपोर्ट');
     add('/consulting#audit','Free plant audit','मुफ़्त प्लांट ऑडिट','audit free consultation help');
     add('/consulting?service=tools#audit','Request a custom tool','कस्टम टूल बनवाएँ','app software automation');

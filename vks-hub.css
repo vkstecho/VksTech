@@ -27,7 +27,8 @@ img{display:block;max-width:100%}
 .hero-photo{position:absolute;right:0;top:0;width:50%;height:100%;object-fit:cover;object-position:59% 38%;mask-image:linear-gradient(to right,transparent,#000 23%);z-index:-1}
 .hero h1{font-size:min(4.58vw,73.3px);letter-spacing:-.046em;font-weight:860;line-height:1.025}
 .hero h1 em{font-style:normal;color:var(--accent)}
-.hero p{margin:.5em 0 .84em;font-size:min(1.66vw,26px);letter-spacing:-.033em;width:52%;line-height:1.25}
+.hero p{margin:.55em 0 .8em;font-size:clamp(15px,1.6vw,25px);letter-spacing:-.023em;width:50%;line-height:1.38}
+.hero p span{display:block;text-wrap:balance}
 .search{display:flex;align-items:center;background:white;border:1px solid #b5bfbe;border-radius:14px;box-shadow:0 3px 8px #2f261522;padding:5px 6px 5px 1em;gap:.8em;width:48.5%;position:relative;z-index:3}
 .search>.ico{color:#525962;width:1.4em;height:1.4em}
 .search input{flex:1;min-height:38px;outline:none;width:0}
@@ -44,10 +45,19 @@ input::placeholder{color:#555d66;opacity:1}
 .card,.app-row,.topic{border:1px solid #bec7c3;border-radius:var(--radius);transition:box-shadow .16s,border-color .16s}
 .card{overflow:hidden;display:flex;flex-direction:column}
 .card:hover,.app-row:hover,.topic:hover{border-color:#18814a;box-shadow:0 4px 16px #00261712}
-.card>picture>img{width:100%;aspect-ratio:1.84;object-fit:cover;object-position:95% 30%}
-.card>div{flex:1;display:flex;flex-direction:column;align-items:flex-start;padding:.68em 1.05em .94em}
-.card p{margin:.33em 0 .65em;font-size:.949em;letter-spacing:-.035em;line-height:1.32}
+.card>picture>img{width:100%;aspect-ratio:2.06;object-fit:cover;object-position:95% 8%}
+.card>div{flex:1;display:flex;flex-direction:column;align-items:flex-start;padding:.74em .92em .85em}
+.card h3{font-size:clamp(19px,1.91vw,31px);text-wrap:balance}
+.card p{margin:.33em 0 .65em;font-size:max(.88em,15px);letter-spacing:-.023em;line-height:1.35;text-wrap:pretty}
 .card b{margin-top:auto}
+@media(min-width:1101px) and (min-aspect-ratio:8/5){
+ .hero-inner{padding-block:min(1.8vw,28px)}
+ .hero h1{font-size:min(4.26vw,68px)}
+ .start>h2{margin-block:.32em}
+ .card>picture>img{aspect-ratio:2.28}
+ .card>div{padding-block:.53em .63em}
+ .card p{margin-block:.24em .4em}
+}
 .quick{margin:1em -.45em 0;padding:.58em 1.02em;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(90deg,#effaf1,#e9f9ed);border-radius:var(--radius)}
 .quick h2{font-size:1.47em;letter-spacing:-.045em}
 .quick a{font-weight:700;display:flex;align-items:center;gap:.65em;letter-spacing:-.04em;position:relative}
@@ -163,7 +173,7 @@ footer{margin-top:var(--gap);border-top:1px solid var(--line);font-size:max(.84e
 #updates button{font-weight:650}
 @media(min-width:1601px){.quick a:not(:last-child):after{right:-34px}.hero-photo{mask-image:linear-gradient(to right,transparent,#000 23%,#000 92%,transparent)}}
 @media(min-width:761px) and (max-width:1100px){
- .hero-inner{padding-block:2.6vw}.hero-photo{object-position:50% center}.hero p{font-size:1.7vw}
+ .hero-inner{padding-block:2.6vw}.hero-photo{object-position:50% center}
  .search{font-size:1.5vw;gap:.5em}.search button{padding:.5em 1em;min-height:38px}.card>div{padding:.8em}
  .quick{font-size:1.53vw}.quick a:not(:last-child):after{right:-1.45vw}
  .media{font-size:1.52vw}.media h2{font-size:2.72vw}.media h3{font-size:2.14vw}.stories h3{font-size:1.84vw}
@@ -236,19 +246,20 @@ dialog button{position:absolute;top:.6em;right:.6em;background:white;padding:.5e
  .mobile,.card>.ico,.stories a>.ico,.search button .ico{display:block}
  .hero{background:white}
  .hero-inner{padding:0}.spot-copy h2{max-width:35vw}
- .hero h1{background:var(--warm);padding:4vw 0 4vw 4.1vw;font-size:8.32vw;line-height:1.09}
- .hero p{display:none}
- .hero-photo{position:static;width:100%;height:38.5vw;object-position:center 24%;mask-image:none}
+ .hero h1{background:var(--warm);padding:3.4vw 0 0 4.1vw;font-size:8.48vw;line-height:1.09}
+ .hero p{width:auto;margin:0;padding:.55em 4.1vw .84em;background:var(--warm);font-size:clamp(14px,4.04vw,21px)}
+ .hero-photo{position:static;width:100%;height:35vw;object-position:center 3%;mask-image:none}
  .search{width:calc(100% - var(--pad)*2);margin:var(--gap) auto;padding:0 .85em;gap:.58em;min-height:44px;border-radius:10px;box-shadow:none;font-size:1em}
  .hero .search{width:calc(100% - var(--pad)*2 - 64px);margin-left:var(--pad)}
  .search button{position:absolute;top:-1px;right:-65px;height:calc(100% + 2px);width:55px;padding:0;font-size:1.25em}
  #matches{width:calc(100% + 65px);right:auto}
  .start>h2{margin:.68em 0 .45em;font-size:clamp(20px,6.38vw,35px)}
  .cards,.media,.proof,.footinfo,.rows{grid-template-columns:1fr}
- .card{display:grid;grid-template-columns:36% 1fr auto;align-items:center;min-height:clamp(80px,20.7vw,138px)}
+ .card{display:grid;grid-template-columns:29% minmax(0,1fr) auto;align-items:center;min-height:clamp(80px,21.4vw,138px)}
  .card>picture{height:100%;position:relative}.card>picture>img{position:absolute;width:100%;height:100%;aspect-ratio:auto;object-position:center;min-height:0;border-radius:10px}
- .card>div{padding:.58em 0 .58em 3vw;display:block}
- .card p{margin:.28em 0 0;line-height:1.23;font-size:clamp(13px,3.8vw,18px);letter-spacing:-.03em}
+ .card>div{padding:.55em 0 .55em 2.6vw;display:block}
+ .card h3{font-size:clamp(15.5px,4vw,23px)}
+ .card p{margin:.25em 0 0;line-height:1.28;font-size:clamp(14px,3.8vw,18px);letter-spacing:-.02em}
  .card>.ico,.stories a>.ico{margin:0 1.5vw;color:var(--accent);width:1.25em;height:1.25em}
  .quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:none;padding:0;gap:1.8vw;margin:.9em 0}
  .quick h2{grid-column:1/-1;font-size:1.47em;margin-bottom:.1em}
@@ -321,15 +332,30 @@ dialog button{position:absolute;top:.6em;right:.6em;background:white;padding:.5e
  .intro>img{width:30%;float:left;margin-right:1em}
 }
 @media(max-width:355px){.card>div{padding-left:2vw}.card>div h3{font-size:15px}.quick a{font-size:10.8px}.section-head h2{font-size:20px}.journey{padding:.7em}.footinfo .actions{font-size:.9em}}
+@media(min-width:520px) and (max-width:760px){
+ .hero-inner{display:grid;grid-template-columns:56% 44%;background:var(--warm)}
+ .hero h1,.hero p{padding-inline:var(--pad) 0;z-index:1}
+ .hero h1{font-size:4.8vw}
+ .hero p{font-size:clamp(14px,2.45vw,18px)}
+ .hero-photo{grid-area:1/2/3/3;min-height:0;height:100%;object-position:53% center;mask-image:linear-gradient(to right,transparent,#000 16%)}
+ .hero .search{grid-column:1/-1;margin-block:.7em var(--pad)}
+ .card{min-height:clamp(99px,17vw,124px);grid-template-columns:26% minmax(0,1fr) auto}
+}
+@media(max-width:519px) and (max-height:720px){
+ .hero-photo{display:none}
+}
+@media(max-width:355px) and (max-height:600px){
+ .hero p{padding-block:.33em .5em}
+ .card{min-height:72px}
+ .card>div{padding-block:.3em}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .portrait{overflow:hidden;border-radius:50%}
 @media(max-width:760px){
  .spot-copy h2{letter-spacing:-.055em!important}
- .hero-photo{object-position:center 3%}
  .spotlight .actions{margin-top:2.45vw}
  .spotlight{padding:6vw 3.1vw 3vw}
  .spotlight>picture>img{width:37%;object-position:50% center}
  .card>picture>img{object-position:50% 25%}
  .start>h2{font-size:clamp(20px,6.6vw,35px)}
- .hero h1{font-size:8.48vw}
 }
